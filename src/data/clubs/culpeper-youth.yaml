@@ -16,17 +16,19 @@ stripe:
 - '#E4B31C'
 activityStatus: Active
 listingReviewedAt: '2026-07-24'
-verifications:
-- sourceType: GoverningBody
-  verifier: Rugby Virginia
-  verifiedAt: '2026-07-24'
-  confidence: Low
-  evidence: Appears in the Rugby Virginia club directory.
-  note: Existence per governing-body directory; details and current activity not independently confirmed.
-  url: https://rugbyva.org/clubs/
-lastVerified: '2026-07-24'
 sources:
-- https://rugbyva.org/clubs/
+- id: rv
+  type: RugbyVirginia
+  url: https://rugbyva.org/clubs/
+  observedAt: '2026-07-24'
+verification:
+  status: Unverified
+  verifiedAt: '2026-07-24'
+  evidence:
+  - rv
+  note: >-
+    Only the governing-body directory listing; existence noted but current activity and
+    details not independently confirmed.
 shortName: CYRFC
 websiteUrl: http://www.cyrfc.org/
 contactEmail: culpeperyouthrugby@gmail.com

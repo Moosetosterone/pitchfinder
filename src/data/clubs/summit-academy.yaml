@@ -16,20 +16,28 @@ activityStatus: Active
 websiteUrl: https://www.thesummitva.org/
 contactEmail: bwilliamson@thesummitva.org
 listingReviewedAt: '2026-07-24'
-verifications:
-- sourceType: PersonalVerification
-  verifier: Nick Moose
-  relationship: Parent
-  verifiedAt: '2026-07-24'
-  confidence: High
-  evidence: Son plays on the team; direct involvement with the school and coaching staff.
-  note: >-
-    The Summit Academy is a classical Catholic school in Fredericksburg, VA
-    (thesummitva.org). The Facebook link previously on this record
-    (facebook.com/SummitHSRugby) belongs to an unrelated out-of-state "Summit"
-    rugby program and was removed as erroneous source data.
-lastVerified: '2026-07-24'
 sources:
-- https://rugbyva.org/clubs/
-- https://www.thesummitva.org/
+- id: rv
+  type: RugbyVirginia
+  url: https://rugbyva.org/clubs/
+  observedAt: '2026-07-24'
+  note: >-
+    Listed here, but the Facebook URL it showed (facebook.com/SummitHSRugby) belongs to
+    an unrelated out-of-state "Summit" program and was removed as erroneous.
+- id: obs
+  type: PersonalObservation
+  observedAt: '2026-07-24'
+  note: Nick Moose, parent of a player; knows the coaching staff and is involved with the school.
+- id: school
+  type: OfficialWebsite
+  url: https://www.thesummitva.org/
+  observedAt: '2026-07-24'
+  note: The Summit Academy — classical Catholic school, Fredericksburg VA, grades 6-12.
+verification:
+  status: Verified
+  verifiedAt: '2026-07-24'
+  verifiedBy: Nick Moose
+  evidence:
+  - obs
+  note: Confirmed active through direct involvement with the team and school.
 notes: School program at The Summit Academy (Fredericksburg, VA), grades 6-12.

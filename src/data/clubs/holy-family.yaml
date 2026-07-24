@@ -14,17 +14,19 @@ stripe:
 - '#F0F0F0'
 activityStatus: Active
 listingReviewedAt: '2026-07-24'
-verifications:
-- sourceType: GoverningBody
-  verifier: Rugby Virginia
-  verifiedAt: '2026-07-24'
-  confidence: Low
-  evidence: Appears in the Rugby Virginia club directory.
-  note: Existence per governing-body directory; details and current activity not independently confirmed.
-  url: https://rugbyva.org/clubs/
-lastVerified: '2026-07-24'
 sources:
-- https://rugbyva.org/clubs/
+- id: rv
+  type: RugbyVirginia
+  url: https://rugbyva.org/clubs/
+  observedAt: '2026-07-24'
+verification:
+  status: Unverified
+  verifiedAt: '2026-07-24'
+  evidence:
+  - rv
+  note: >-
+    Only the governing-body directory listing; existence noted but current activity and
+    details not independently confirmed.
 websiteUrl: https://holyfamilyacademy.net/about/athletics/
 contactEmail: mowoltering@holyfamilyacademy.net
 notes: School program. City is the school's location; verify.
