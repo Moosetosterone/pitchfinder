@@ -1,0 +1,203 @@
+# Decision log
+
+Architecture Decision Records, newest last. Format: context → decision →
+consequences. Statuses: Accepted, Superseded, Deferred.
+
+---
+
+## ADR-001 — Directory-first, not club-management-first
+**Status:** Accepted · 2026-07
+
+**Context.** The product could have been a Pitchero-style club platform (schedules,
+rosters, registration) or a discovery directory. Club-management is a crowded market
+with heavy switching costs and per-club sales; discovery is an empty niche because
+nobody has solved freshness.
+
+**Decision.** Build the directory. Explicitly exclude practice times, match
+schedules, and rosters — link out to clubs for those.
+
+**Consequences.** Smaller surface, faster to complete, no competition with
+RugbyXplorer (which matters for union partnerships). The excluded data is also the
+fastest-rotting data, so the exclusion *is* the freshness strategy. Revisit only if
+unions ask for more.
+
+---
+
+## ADR-002 — Static site, no accounts, no database
+**Status:** Accepted · 2026-07
+
+**Context.** The first prototype (Base44) came with auth, a hosted backend, and an
+admin UI. But the MVP user takes one anonymous action: find a club, tap a contact.
+A login wall on a public directory is fatal, and every backend is an ongoing
+operational liability for a volunteer-scale project.
+
+**Decision.** Fully static output. Data in git-tracked YAML. Corrections by email.
+No user accounts until the claim-listing feature demonstrably needs them (Phase 4).
+
+**Consequences.** Near-zero hosting cost; survives neglect; git history is the data
+audit trail. Trade-off: no self-serve editing — acceptable at 18 clubs, revisit
+around a few hundred records or when correction volume exceeds ~weekly.
+
+---
+
+## ADR-003 — Astro over SPA frameworks or a hand-rolled generator
+**Status:** Accepted · 2026-07
+
+**Context.** SEO is the distribution strategy (ADR-005), which rules out
+client-rendered SPAs — the specific weakness of the Base44 React app. Options:
+Astro, Eleventy, Next SSG, or a custom script.
+
+**Decision.** Astro 5 with content collections.
+
+**Consequences.** Zod-validated YAML at build time (malformed data fails the build —
+data quality as a compile error); file-based routing matches the one-file-per-club
+model; zero JS shipped by default with escape hatches for the one interactive page.
+Eleventy would also work; Astro's typed collections tipped it. Custom generator
+rejected as undifferentiated maintenance burden.
+
+---
+
+## ADR-004 — Organizations form a graph, not a tree
+**Status:** Accepted · 2026-07
+
+**Context.** The intuitive model is USA Rugby → unions → clubs, strictly nested.
+Reality: college rugby splits between USA Rugby/CRAA and NCR; a club's youth side
+can sit under an SBRO while its senior side sits under a GU; conferences cross
+geography; affiliations churn annually.
+
+**Decision.** `affiliations` (clubs) and `parents` (organizations) are arrays.
+Hierarchy views are presentations computed from the graph, never the storage model.
+
+**Consequences.** Browse pages stay simple to render while the data stays truthful.
+Hard-coding one hierarchy is the observed failure mode of every prior rugby
+directory; this is the structural fix.
+
+---
+
+## ADR-005 — SEO as the distribution strategy
+**Status:** Accepted · 2026-07
+
+**Context.** No marketing budget. The target user starts at a search engine typing
+"youth rugby near Fredericksburg." Most club websites are neglected enough to
+outrank.
+
+**Decision.** Every club and org gets a crawlable static page with meaningful
+title/description and SportsOrganization JSON-LD. Club pages must never move behind
+client-side rendering. Sitemap + real domain before any promotion.
+
+**Consequences.** Thousands of long-tail location pages are the growth engine — and
+the partnership pitch to unions ("we're already where families search"). Constrains
+future features: anything interactive must progressively enhance static HTML.
+
+---
+
+## ADR-006 — Verification as schema, not aspiration
+**Status:** Accepted · 2026-07
+
+**Context.** Rugby directories die from staleness, not absence. A directory that is
+80% stale is worse than none: users learn to distrust it and never return. The
+tournament tracker spreadsheet proved a working countermeasure: last-verified dates,
+source URLs, official-overrides-directory priority, and "verify" language instead of
+inference.
+
+**Decision.** `lastVerified` and `sources` are required fields on every record.
+`geocodingStatus` and `activityStatus` grade confidence explicitly. Unconfirmed
+facts are flagged in `notes`, never stated as facts. Editing data without updating
+provenance is a broken commit by convention.
+
+**Consequences.** Honesty is visible product surface (the verify stamp), the pitch
+to RVA, and the moat — the data is copyable, the maintenance loop is not. Cost:
+every record demands periodic human attention, which is why regional completeness
+(ADR-008) caps scope.
+
+---
+
+## ADR-007 — Editions separate recurring identity from yearly instances
+**Status:** Accepted (design) · 2026-07 — implementation in Phase 2
+
+**Context.** The Base44 Tournament entity held a single startDate/endDate, so each
+new year would overwrite the last — erasing history. The tracker spreadsheet
+independently split "Tournament Directory" from "Editions & Dates," and the data
+proved the need: Carolina Ruggerfest with past-2026 and confirmed-2027 rows;
+Frostbite's youth divisions present in 2026, gone from the 2027 page; Portugal
+running spring and autumn editions.
+
+**Decision.** Tournaments are identity records; TournamentEditions carry dates,
+venue, fees, registration, and divisions. Divisions attach to editions because they
+change year to year. A tournament's "next dates" are a projection from editions.
+
+**Consequences.** Annual updates append rather than overwrite; the directory
+accumulates institutional memory (itself a differentiator). Slightly more complex
+model — the reason it waits for Phase 2 rather than complicating the club MVP.
+
+---
+
+## ADR-008 — Region-complete before national-broad
+**Status:** Accepted · 2026-07
+
+**Context.** A directory missing a third of clubs teaches users not to trust it.
+100% of Virginia is useful; 40% of America is not. Virginia offers existing
+relationships (Rugby Virginia, club contacts) to close the last mile.
+
+**Decision.** Launch only when a region is complete and verified. Expand one region
+at a time, each meeting the same bar. National coverage is an outcome, not a phase.
+
+**Consequences.** Slower geographic growth, but every launched region is genuinely
+useful on day one — and each region can bring a union partner, which is the
+sustainable maintenance model. Also keeps World Rugby / international ambitions
+honestly parked: every federation multiplies the freshness problem.
+
+---
+
+## ADR-009 — Fresh repo; Base44 prototype retired as research
+**Status:** Accepted · 2026-07
+
+**Context.** The Base44 app had real value (entities, scrape/review pipeline, admin
+UI) but three mismatches with the MVP: auth-walled by default, client-rendered
+(fails ADR-005), and platform-coupled hosting. The MVP needs almost none of its
+machinery.
+
+**Decision.** Build the directory from scratch on ADR-002/003. Carry forward the
+*designs*: taxonomy vocabularies, the edition concept (ADR-007), the
+source→observation→review pipeline (future Phase 4 automation), and the 16
+researched tournaments plus converted seed data.
+
+**Consequences.** No platform lock-in; a codebase sized to the actual product. The
+pipeline design waits until scale justifies automation — at 18 clubs, a human with
+a checklist beats a review queue.
+
+---
+
+## ADR-010 — Stripe colors are identity, not data
+**Status:** Accepted · 2026-07
+
+**Context.** Most seeded clubs have no usable logo. Cards need scannable visual
+identity; waiting for 18 volunteer clubs to supply logos would block launch.
+
+**Decision.** Each club carries a two-color `stripe` (rugby sock hoops) used on
+cards and detail heroes. Current values are inferred placeholders, documented as
+unverified; corrections replace them with real club colors. Logos become `logoUrl`
+when the first real file arrives.
+
+**Consequences.** Distinctive look independent of logo availability, and a
+low-stakes first correction to ask of each club ("what are your colors?") — a
+deliberate engagement hook.
+
+---
+
+## ADR-011 — Free directory; revenue (if ever) from club-side tools only
+**Status:** Deferred · 2026-07
+
+**Context.** Explored monetization honestly: ~2,500–3,500 US rugby organizations is
+a modest market. The directory's value *is* its coverage; paywalling it would
+destroy the reason it exists. Plausible revenue: claimed-listing tools and a
+lead-routing inbox for clubs, event promotion, ecosystem sponsors.
+
+**Decision.** Defer all monetization until after Phase 3. Directory access is free
+permanently. First conversations with unions make no revenue claims beyond: "free
+for players and clubs; if it ever costs money, it'll be optional tools for clubs,
+never the directory."
+
+**Consequences.** Keeps the RVA conversation clean and the incentive structure
+honest. Accepts that this may remain a community asset with modest income rather
+than a venture-scale business — which fits the builder and the mission.
