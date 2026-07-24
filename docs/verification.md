@@ -52,11 +52,43 @@ sources:
 
 verification:
   status: Verified
+  method: OfficialSourceReview
+  performedBy: pitchfinder-editorial   # who examined the evidence
+  approvedBy: nick-moose               # who accepted it (only if a person actually did)
   verifiedAt: '2026-07-24'
-  verifiedBy: Nick Moose
-  evidence: [school]        # references sources by id, never duplicates them
+  evidence: [school]                   # references sources by id, never duplicates them
   note: Confirmed active via the school athletics site.
 ```
+
+## Who performed it, and who approved it
+
+A verification names its actors and keeps two acts distinct:
+
+- **`performedBy`** — who examined the evidence and reached the conclusion.
+- **`approvedBy`** — who accepted the record for publication. Set this *only* when a
+  person has personally reviewed and accepted the record. Performing a review and
+  approving it for publication are separate acts.
+- **`method`** — how it was done: `PersonalObservation`, `OfficialSourceReview`,
+  `SourceReview`, `DirectContact`, `DirectoryImport`.
+
+Actor ids are kebab-case slugs, of two kinds:
+
+- **People** — e.g. `nick-moose`. Name a person only when that person actually did the act.
+- **Process** — e.g. `pitchfinder-editorial`, for editorial work done under Pitchfinder's
+  process (a maintainer or assistant reviewing an official source and preparing the record).
+
+Do **not** record which AI assisted (`claude`, etc.). The published conclusion is an
+editorial decision made under Pitchfinder's process; the durable record must not depend on
+the tool that helped prepare it. Research assistance is not authorship of the conclusion.
+
+Worked examples:
+
+- **Summit** — `method: PersonalObservation`, `performedBy: nick-moose`. Nick's own
+  firsthand knowledge is both the evidence and the act; no separate approval is needed.
+- **Alexandria** — `method: OfficialSourceReview`, `performedBy: pitchfinder-editorial`,
+  and *no* `approvedBy`: the editorial process reviewed the school site, but no person has
+  personally accepted the record yet. `approvedBy: nick-moose` is added only when that
+  happens.
 
 ## Source types and what they support
 

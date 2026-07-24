@@ -35,7 +35,7 @@
 | `activityStatus` | enum | **Operating status only:** Active / Inactive / Historical. Verification is tracked separately (`verification`). Never mark Historical without evidence |
 | `listingReviewedAt?` | date | When the record was last *audited* — not a claim the club was verified |
 | `sources` | object[] | Evidence (`id`, `type`, `url?`, `observedAt?`, `lastActivity?`, `note?`). A source is a place you could learn about the club; it exists whether or not anyone reviewed it. See `verification.md` |
-| `verification?` | object | The editorial conclusion: `status`, `verifiedAt`, `verifiedBy?`, `evidence` (source `id`s), `note?`. References sources rather than duplicating them (ADR-014) |
+| `verification?` | object | The editorial conclusion: `status`, `method?`, `performedBy?` (who examined the evidence), `approvedBy?` (who accepted it — only if a person did), `verifiedAt`, `evidence` (source `id`s), `note?`. References sources rather than duplicating them (ADR-014); actors are kebab-case slugs, never a specific AI (ADR-016) |
 | `notes?` | string | Verify flags and context |
 
 ### Organization — `src/data/organizations/<slug>.yaml`

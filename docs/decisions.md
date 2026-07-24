@@ -281,8 +281,9 @@ the decision, and here is exactly the evidence behind it."
   `note?`. A source is a place you could learn about the club; it exists independent of
   review and is never silently dropped.
 - **`verification`** — one editorial conclusion: `status` (Verified / NeedsReview /
-  Unverified / ConflictingEvidence), `verifiedAt`, `verifiedBy?`, `note?`, and
-  `evidence: [source ids]` that *references* sources rather than duplicating them.
+  Unverified / ConflictingEvidence), `method?`, `performedBy?`, `approvedBy?` (ADR-016),
+  `verifiedAt`, `note?`, and `evidence: [source ids]` that *references* sources rather
+  than duplicating them.
 - Status is set editorially, not derived. Operating status (`activityStatus`) stays
   separate (ADR-013). Prior verifications live in git history, so the record carries one
   current `verification`, not a growing log.
@@ -316,3 +317,31 @@ ambition that makes the data hard to copy (the ADR-006 moat). A litmus test for 
 features: does it serve evidence, provenance, and traceability (fits), or does it turn
 Pitchfinder into a management platform (does not) — regardless of the knowledge-base
 framing.
+
+---
+
+## ADR-016 — Verification actors: performed vs approved, by process identity not by AI
+**Status:** Accepted · 2026-07 · refines ADR-014
+
+**Context.** Verification first recorded a single `verifiedBy`. Two distinct acts hide in
+that field: *examining the evidence* and *accepting the record for publication*.
+Attributing a conclusion to `Nick Moose` when the maintainer/assistant reviewed an
+official source — and Nick only later accepts it — overstates his role. Attributing it to
+the assisting AI (`claude`) is worse: it makes the durable record depend on the tool that
+helped, not on the editorial process that owns the conclusion.
+
+**Decision.**
+- Split `verifiedBy` into **`performedBy`** (who examined the evidence and reached the
+  conclusion) and **`approvedBy`** (who accepted it for publication — set *only* on a real
+  personal acceptance). Add **`method`** (how: PersonalObservation, OfficialSourceReview,
+  SourceReview, DirectContact, DirectoryImport).
+- Actor ids are kebab-case slugs: a **person** (`nick-moose`) named only when they did the
+  act; a **process** identity (`pitchfinder-editorial`) for editorial work done under
+  Pitchfinder's process.
+- **Never** record the assisting AI. Research help is not authorship of the conclusion.
+
+**Consequences.** Attribution matches what actually happened: Summit is
+`performedBy: nick-moose` (firsthand); Alexandria is `performedBy: pitchfinder-editorial`
+with *no* approver until a person accepts it. The record survives changes in tooling.
+Slightly more ceremony per verification — justified because provenance of the *conclusion*,
+not just the evidence, is the product's core claim.
