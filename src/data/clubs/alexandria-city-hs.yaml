@@ -19,15 +19,19 @@ socialUrls:
 - https://www.facebook.com/TC-Williams-Rugby-229123080505825/
 contactEmail: nick@alexandriarugby.com
 listingReviewedAt: '2026-07-24'
-verificationStatus: Verified
-verificationSource: OfficialWebsite
-verifiedAt: '2026-07-24'
-verificationNote: >-
-  Girls program confirmed active via the Alexandria City HS athletics site
-  (Spring 2026 activity listed; head coach Jeff Murphy). The club's older "TC
-  Williams Rugby" Facebook page is stale (last activity observed 2019) and
-  predates the school's 2021 renaming, so it is kept only as a historical/social
-  link, not as the primary source.
+verifications:
+- sourceType: OfficialWebsite
+  verifier: Alexandria City HS Athletics
+  verifiedAt: '2026-07-24'
+  confidence: High
+  evidence: Girls program listed with Spring 2026 activity; head coach Jeff Murphy.
+  url: https://www.actitans.org/spring-sports/rugby-girls/
+- sourceType: OfficialFacebook
+  verifier: TC Williams Rugby (legacy page)
+  verifiedAt: '2026-07-24'
+  confidence: Low
+  evidence: Last activity observed 2019; predates the school's 2021 renaming.
+  url: https://www.facebook.com/TC-Williams-Rugby-229123080505825/
 lastVerified: '2026-07-24'
 sources:
 - https://www.actitans.org/spring-sports/rugby-girls/

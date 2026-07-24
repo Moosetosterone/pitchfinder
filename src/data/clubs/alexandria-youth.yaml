@@ -16,7 +16,14 @@ stripe:
 - '#FFFFFF'
 activityStatus: Active
 listingReviewedAt: '2026-07-24'
-verificationStatus: Unverified
+verifications:
+- sourceType: GoverningBody
+  verifier: Rugby Virginia
+  verifiedAt: '2026-07-24'
+  confidence: Low
+  evidence: Appears in the Rugby Virginia club directory.
+  note: Existence per governing-body directory; details and current activity not independently confirmed.
+  url: https://rugbyva.org/clubs/
 lastVerified: '2026-07-24'
 sources:
 - https://rugbyva.org/clubs/
