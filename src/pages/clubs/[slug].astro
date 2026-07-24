@@ -94,7 +94,7 @@ const jsonLd = {
         <span class="verify-stamp">{statusLabel[overallStatus]}</span>
         {v?.method && <span class="result-meta">&nbsp; · {methodLabel[v.method]}</span>}
         {v?.performedBy && <span class="result-meta">&nbsp; · by {humanizeActor(v.performedBy)}</span>}
-        {v?.approvedBy && <span class="result-meta">&nbsp; · approved by {humanizeActor(v.approvedBy)}</span>}
+        {v?.approvedBy && <span class="result-meta">&nbsp; · reviewed by {humanizeActor(v.approvedBy)}</span>}
         {v?.verifiedAt && <span class="result-meta">&nbsp; · {v.verifiedAt}</span>}
         {d.listingReviewedAt && <span class="result-meta">&nbsp; · listing reviewed {d.listingReviewedAt}</span>}
       </p>

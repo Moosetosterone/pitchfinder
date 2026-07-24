@@ -17,6 +17,18 @@
 5. **Say "verify" rather than guess.** Unconfirmed facts go in `notes` with a
    verify flag. An honest gap beats a confident error.
 
+## Naming conventions
+
+| Data type | Convention | Example |
+|---|---|---|
+| Enum values | PascalCase | `activityStatus: Active`, `status: Verified`, `method: OfficialSourceReview` |
+| Entity & actor IDs | kebab-case | `rugby-virginia`, `performedBy: pitchfinder-editorial` |
+| Field names | camelCase | `listingReviewedAt`, `verifiedAt`, `performedBy` |
+| Display labels | generated human-readable text | "Official source review", "Nick Moose" |
+
+Reserve kebab-case for identifiers and references (entity slugs, actor ids, affiliation
+refs); keep enum values PascalCase so one part of the schema doesn't drift from the rest.
+
 ## Entities (current)
 
 ### Club — `src/data/clubs/<slug>.yaml`
