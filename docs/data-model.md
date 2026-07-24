@@ -8,8 +8,10 @@
 2. **Graph, not tree.** Affiliation is an array. American rugby's real structure —
    USA Rugby vs. NCR, SBROs, GUs, conferences — cannot be modeled as a strict
    hierarchy without lying.
-3. **Provenance is data.** `lastVerified`, `sources`, and `geocodingStatus` are
-   required or defaulted fields, not metadata bolted on later.
+3. **Provenance is data. Every fact carries its origin.** `verifications[]`,
+   `listingReviewedAt`, `sources`, and `geocodingStatus` are first-class fields, not
+   metadata bolted on later. Verification is an *evidence list*, not a single date —
+   see `verification.md`.
 4. **Verbatim over normalized** for authoritative text (eligibility wording, fee
    text). Normalize into enums only for filterable facets.
 5. **Say "verify" rather than guess.** Unconfirmed facts go in `notes` with a
@@ -30,8 +32,11 @@
 | `contactEmail?` | string | Only contacts already published by the union/club for this purpose |
 | `affiliations` | slug[] | References organization files; the graph edge |
 | `stripe?` | hex[2] | Card/hero accent colors. **Placeholder until confirmed** — visual identity, not verified data |
-| `activityStatus` | enum | Active / InactiveVerify / Defunct. Never mark Defunct without host confirmation (tracker convention) |
-| `lastVerified`, `sources` | date, url[] | Updated together, every edit |
+| `activityStatus` | enum | **Operating status only:** Active / Inactive / Historical. Confidence is tracked separately (`verifications`). Never mark Historical without evidence |
+| `listingReviewedAt?` | date | When the record was last *audited* — not a claim the club was verified |
+| `verifications` | object[] | The evidence behind the listing: who says it / how they know / when + confidence, per entry. Derives the shown status. See `verification.md` |
+| `sources` | url[] | URLs actually checked. Overlaps `verifications[].url`; consolidation is an open question (see roadmap) |
+| `lastVerified` | date | **Legacy**, superseded by `listingReviewedAt` + `verifications`. Retained (required) until a cleanup pass removes it; read by nothing |
 | `notes?` | string | Verify flags and context |
 
 ### Organization — `src/data/organizations/<slug>.yaml`

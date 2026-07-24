@@ -24,7 +24,7 @@ schema fails the build — data quality is enforced at compile time, not runtime
 | Route | Source | Purpose |
 |---|---|---|
 | `/` | `index.astro` | Search, level filters, distance sort |
-| `/clubs/[slug]/` | club YAML | Facts, contacts, CTAs, JSON-LD, verify stamp |
+| `/clubs/[slug]/` | club YAML | Facts, contacts, CTAs, JSON-LD, verification evidence panel |
 | `/browse/` | both collections | Governance tree, top-down |
 | `/orgs/[slug]/` | org YAML | Union page + affiliated clubs |
 | `/about/` | static | Method, corrections path |
@@ -42,8 +42,9 @@ is the one signature element; everything else stays quiet.
 - **SEO is distribution.** Static per-club pages with JSON-LD are the growth engine;
   a "rugby club in Culpeper VA" page must be crawlable HTML.
 - **The maintenance loop is the product.** Git-tracked YAML makes every data change
-  reviewable, attributable, and revertible. `lastVerified` + `sources` are schema
-  fields, not conventions.
+  reviewable, attributable, and revertible. Provenance is schema, not convention:
+  `verifications`, `listingReviewedAt`, and `sources` are validated fields
+  (see `data-model.md`, `verification.md`).
 - **Cost and durability.** A static site costs ~nothing to host and cannot rot from
   an unpatched backend. A volunteer-scale project must survive periods of neglect.
 
@@ -53,7 +54,7 @@ is the one signature element; everything else stays quiet.
   the repo. Set the production domain in `astro.config.mjs` first (sitemap and
   canonical URLs depend on it).
 - Corrections arrive by email → human verifies against an official source → edits
-  YAML, updating `lastVerified` and `sources` in the same commit.
+  YAML, adding or updating a `verifications` entry (who / how / when) in the same commit.
 - Planned: `npm run verify` (HEAD-checks every stored URL, reports records older
   than 90 days). Freshness is monitored, not assumed.
 

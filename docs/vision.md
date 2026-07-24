@@ -1,5 +1,7 @@
 # Vision
 
+> **Coverage and provenance beat features.** Every fact carries its origin.
+
 ## The problem
 
 Rugby in the USA is organized on paper and disorganized in practice. USA Rugby sits
@@ -12,12 +14,19 @@ a year because nobody owns freshness.
 
 ## What Pitchfinder is
 
-A public, free, fast directory of rugby clubs and the bodies they belong to —
+A public, free, fast, **evidence-backed knowledge base** of rugby clubs and the bodies
+they belong to — a directory in how you find it, a knowledge base in what it records —
 starting with every club under Rugby Virginia, expanding region by region only when
 each region can be *complete*. Each listing carries the minimum a seeker needs (name,
-levels, location, website/social, one contact path) plus the two things no other
-rugby directory carries: a **last-verified date** and **linked sources** on every
-record.
+levels, location, website/social, one contact path) plus the thing no other rugby
+directory carries: **visible provenance** on every record — the evidence behind each
+fact, who checked it, and when.
+
+Directories answer only *where are they?* Pitchfinder is built to answer more, and
+increasingly does: what do they offer, **who says they're active, when that was
+checked, what evidence supports it**, and who they're affiliated with. That shift —
+from a list of clubs to a transparent, evidence-backed knowledge base — is the harder
+thing to copy, and where the long-term value lies.
 
 Later, the same spine carries a tournament and festival layer (recurring events and
 their yearly editions), because events are the one category of rugby information that
@@ -43,11 +52,12 @@ is cross-club by nature and terribly publicized today.
 
 ## The bet
 
-Coverage plus honesty beats features. A directory that is 100% complete for one
-state, with visible freshness on every record, earns trust that a 40%-complete
-national database never can. Trust earns the corrections, claims, and partnerships
-that keep the data alive — which is the actual moat, because the data itself is
-public and copyable but the *maintenance loop* is not.
+Coverage and provenance beat features. A knowledge base that is 100% complete for one
+state, with the evidence behind every record on display, earns trust that a
+40%-complete national database never can. And **the maintenance loop is the moat**:
+the data itself is public and copyable, but trust is what earns the corrections,
+claims, and partnerships that keep it alive — and that loop cannot be copied. That is
+why the project exists, not just how it is built.
 
 ## Success looks like
 

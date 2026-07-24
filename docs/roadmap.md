@@ -8,16 +8,17 @@ commitment.
 
 Ship the complete RVA directory.
 
-- [x] 18 RVA clubs seeded from rugbyva.org with sources and verified dates
+- [x] 18 RVA clubs seeded from rugbyva.org, each with sources and verification evidence
 - [x] Search, level filters, geolocation distance sort
-- [x] Club pages with contacts, JSON-LD, verify stamps; browse-by-union tree
+- [x] Club pages with contacts, JSON-LD, verification evidence; browse-by-union tree
 - [ ] Real domain, sitemap, robots.txt; real corrections inbox
 - [ ] Corrections pass on flagged records (Battlefield, Western Suburbs,
       Winchester, Chelsea Academy, Holy Family)
 - [ ] Real club stripe colors; first logos
 
-**Exit criterion:** every RVA club record verified within the last 30 days, zero
-"verify" flags outstanding, site live on its own domain.
+**Exit criterion:** every RVA club record carries at least one current, non-directory
+verification entry (not merely the governing-body listing), zero "verify" flags
+outstanding, site live on its own domain.
 
 ## Phase 1 — RVA partnership
 
@@ -26,6 +27,9 @@ Ship the complete RVA directory.
 - `npm run verify` link-checker + staleness report (90-day threshold)
 - Add Spotsylvania Rugby when appropriate (coordinate with RVA)
 - Static map view of Virginia clubs (build-time SVG, no tile-server dependency)
+- Affiliation-path rendering: answer "why is this club under Rugby Virginia?" by
+  showing the chain (e.g. Summit Academy → Virginia Scholastic Rugby Association →
+  Rugby Virginia). Leans into the graph (ADR-004); needs intermediate org records
 
 **Exit criterion:** RVA links to us or formally blesses the data, and at least three
 club admins have corrected or confirmed their own listings.
@@ -60,6 +64,19 @@ the core architecture.
   descending from the Base44 scrape-pipeline design
 - Revenue experiments per the earlier analysis (club lead inbox, featured events),
   never touching directory access
+
+## Model refinements (as the data demands, not on a schedule)
+
+Tracked so they aren't lost; none blocks a phase.
+
+- **Decide `sources` vs `verifications`.** They now overlap — a verification entry
+  already carries a URL, type, confidence, and date. Merge into one structured list, or
+  keep `sources` as a thin "pages we looked at" set. See `verification.md` open questions.
+- **Remove legacy `lastVerified`.** Dead field; drop from schema and all records in a
+  cleanup commit.
+- **Richer verification derivation.** `ConflictingEvidence` status when high-confidence
+  entries disagree; a first-class per-source `lastActivity` date; a staleness report that
+  flags aging `verifiedAt` dates.
 
 ## Explicit non-goals
 

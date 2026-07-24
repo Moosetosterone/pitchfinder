@@ -110,6 +110,10 @@ to RVA, and the moat — the data is copyable, the maintenance loop is not. Cost
 every record demands periodic human attention, which is why regional completeness
 (ADR-008) caps scope.
 
+*Mechanism evolved by ADR-013: the single `lastVerified` date became an evidence list,
+and operating status was split from verification confidence. The principle — verification
+as schema, not aspiration — stands.*
+
 ---
 
 ## ADR-007 — Editions separate recurring identity from yearly instances
@@ -201,3 +205,56 @@ never the directory."
 **Consequences.** Keeps the RVA conversation clean and the incentive structure
 honest. Accepts that this may remain a community asset with modest income rather
 than a venture-scale business — which fits the builder and the mission.
+
+---
+
+## ADR-012 — Humans first: a volunteer edits a record in five minutes
+**Status:** Accepted · 2026-07
+
+**Context.** The maintenance loop (ADR-006) is the moat, and it runs on humans —
+volunteers, club admins, and a solo maintainer editing YAML in git. Git is already
+intimidating. If the data format adds its own barrier — nesting, tooling, tribal
+knowledge — the correction loop stalls and the moat drains.
+
+**Decision.** A contributor must be able to read and correctly edit any record in under
+five minutes with nothing but a text editor. One file per club, plain YAML,
+human-readable enum values, comments in the schema, verbatim over clever. Every new
+field must pass this five-minute test; a shape that fails it is rejected even when it is
+more "correct."
+
+**Consequences.** Constrains the data model toward flat, legible YAML over deep
+structure. The `verifications` evidence list is the standing tension point — the most
+complex shape in the model — which is why it is kept shallow and carries inline schema
+comments (ADR-013). Trades some normalization for approachability, deliberately, because
+contributors are the scarce resource, not disk or elegance.
+
+---
+
+## ADR-013 — Verification is evidence; operating status is separate from confidence
+**Status:** Accepted · 2026-07 · evolves ADR-006
+
+**Context.** The seed model carried a single `lastVerified` date and an `activityStatus`
+enum (Active / InactiveVerify / Defunct) that fused operating status with confidence.
+Both broke on contact with real RVA data. "Last verified today" overstated confidence
+for records merely transcribed from a directory on the seed date. And real cases needed
+states the enums could not express: an active club we had not confirmed; a live club
+with a dead link (Alexandria's 2019 Facebook page); a first-hand correction with no
+public URL (Summit Academy VA, confirmed by a maintainer whose child plays there). The
+underlying error: editing a record and verifying a club are different acts.
+
+**Decision.**
+- **Split the axes.** `activityStatus` is operating status only (Active / Inactive /
+  Historical). Verification confidence is tracked separately.
+- **Model verification as an evidence list** (`verifications[]`), not a date. Each entry
+  records who says it / how they know / when + confidence + evidence. The shown status
+  (Verified / Needs review / Unverified) is *derived* from the strongest entry, never
+  stored — so it cannot drift from its evidence.
+- **`listingReviewedAt`** records when the record was last audited, distinct from any
+  verification. `lastVerified` is now legacy, slated for removal.
+- Full rules and vocabulary in `verification.md`.
+
+**Consequences.** Users see *why* we believe each listing, not a bare stamp — provenance
+becomes visible product surface. First-hand founder knowledge is a legitimate, attributed
+source (`PersonalVerification`) rather than a hidden edit. Cost: the model's most complex
+structure, held in check by ADR-012. Open question: `sources: url[]` now overlaps
+`verifications[].url` — whether to merge them is deferred (see roadmap).
