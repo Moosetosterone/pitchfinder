@@ -24,6 +24,13 @@ const statusLabel: Record<string, string> = {
   Verified: 'Verified', NeedsReview: 'Needs review',
   Unverified: 'Unverified', ConflictingEvidence: 'Conflicting evidence',
 };
+const methodLabel: Record<string, string> = {
+  PersonalObservation: 'personal observation', OfficialSourceReview: 'official source review',
+  SourceReview: 'source review', DirectContact: 'direct contact', DirectoryImport: 'directory import',
+};
+// Actor ids are kebab-case slugs; humanize for display (nick-moose → Nick Moose).
+const humanizeActor = (slug: string) =>
+  slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const sources = d.sources ?? [];
 const sourceById: Record<string, (typeof sources)[number]> =
   Object.fromEntries(sources.map((s) => [s.id, s]));
@@ -85,7 +92,9 @@ const jsonLd = {
     <section class="verification" aria-label="Sources and verification">
       <p>
         <span class="verify-stamp">{statusLabel[overallStatus]}</span>
-        {v?.verifiedBy && <span class="result-meta">&nbsp; by {v.verifiedBy}</span>}
+        {v?.method && <span class="result-meta">&nbsp; · {methodLabel[v.method]}</span>}
+        {v?.performedBy && <span class="result-meta">&nbsp; · by {humanizeActor(v.performedBy)}</span>}
+        {v?.approvedBy && <span class="result-meta">&nbsp; · approved by {humanizeActor(v.approvedBy)}</span>}
         {v?.verifiedAt && <span class="result-meta">&nbsp; · {v.verifiedAt}</span>}
         {d.listingReviewedAt && <span class="result-meta">&nbsp; · listing reviewed {d.listingReviewedAt}</span>}
       </p>

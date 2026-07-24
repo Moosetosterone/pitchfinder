@@ -24,8 +24,18 @@ const source = z.object({
 
 const verification = z.object({
   status: z.enum(['Verified', 'NeedsReview', 'Unverified', 'ConflictingEvidence']),
+  // How the conclusion was reached. PascalCase to match the other enums; the actor fields
+  // below are kebab-case slugs (like `affiliations`), identifying WHO, not an enum.
+  method: z
+    .enum(['PersonalObservation', 'OfficialSourceReview', 'SourceReview', 'DirectContact', 'DirectoryImport'])
+    .optional(),
+  // performedBy = the actor who examined the evidence and reached the conclusion.
+  // approvedBy = the person who accepted the record for publication — set ONLY when a
+  // human personally reviewed and accepted it (distinct from who performed the review).
+  // Use a process id (e.g. pitchfinder-editorial) for editorial work, never a specific AI.
+  performedBy: z.string().optional(),
+  approvedBy: z.string().optional(),
   verifiedAt: z.string(),
-  verifiedBy: z.string().optional(),         // editor who reached the conclusion
   evidence: z.array(z.string()).default([]), // source ids that supported it
   note: z.string().optional(),
 });
