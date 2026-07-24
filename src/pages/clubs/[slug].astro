@@ -12,6 +12,17 @@ const d = club.data;
 const affiliations = await Promise.all(d.affiliations.map((id: string) => getEntry('organizations', id)));
 const levelLabel = (l: string) =>
   l === 'MiddleSchool' ? 'Middle school' : l === 'HighSchool' ? 'High school' : l === 'SeniorClub' ? 'Senior club' : l;
+const verificationLabel: Record<string, string> = {
+  Unverified: 'Unverified', Verified: 'Verified', NeedsReview: 'Needs review',
+  ConflictingEvidence: 'Conflicting evidence', Historical: 'Historical',
+};
+const sourceLabel: Record<string, string> = {
+  OfficialWebsite: 'official website', OfficialFacebook: 'official Facebook page',
+  GoverningBody: 'governing body', DirectContact: 'direct contact', TournamentResults: 'tournament results',
+};
+// Show a caution banner unless we've actually confirmed the club is operating.
+const needsCaution = d.activityStatus === 'InactiveVerify'
+  || (d.verificationStatus !== undefined && d.verificationStatus !== 'Verified');
 const mapsUrl = d.latitude && d.longitude
   ? `https://www.google.com/maps/search/?api=1&query=${d.latitude},${d.longitude}`
   : undefined;
@@ -35,8 +46,8 @@ const jsonLd = {
   </section>
 
   <div class="wrap">
-    {d.activityStatus === 'InactiveVerify' && (
-      <p class="notice">This club's status needs verification — its official pages may be out of date. Contact the club before making plans.</p>
+    {needsCaution && (
+      <p class="notice">We haven't confirmed this club's current operating status — its listed pages may be out of date. Contact the club before making plans.</p>
     )}
 
     <table class="facts">
@@ -61,9 +72,21 @@ const jsonLd = {
       {mapsUrl && <a class="btn ghost" href={mapsUrl} rel="noopener">Open in maps</a>}
     </div>
 
-    <p>
-      <span class="verify-stamp">Last verified {d.lastVerified}</span>
-      &nbsp; <span class="result-meta">Source: {d.sources.map((s: string, i: number) => (<>{i > 0 && ', '}<a href={s} rel="noopener">{new URL(s).hostname}</a></>))}</span>
-    </p>
+    {d.verificationStatus ? (
+      <p>
+        <span class="verify-stamp">{verificationLabel[d.verificationStatus]}</span>
+        {d.verificationStatus === 'Verified' && d.verifiedAt && (
+          <> — confirmed {d.verifiedAt}{d.verificationSource ? ` via ${sourceLabel[d.verificationSource]}` : ''}</>
+        )}
+        {d.verificationNote && <><br /><span class="result-meta">{d.verificationNote}</span></>}
+        <br />
+        <span class="result-meta">Listing reviewed {d.listingReviewedAt ?? d.lastVerified} · Source: {d.sources.map((s: string, i: number) => (<>{i > 0 && ', '}<a href={s} rel="noopener">{new URL(s).hostname}</a></>))}</span>
+      </p>
+    ) : (
+      <p>
+        <span class="verify-stamp">Listing reviewed {d.lastVerified}</span>
+        &nbsp; <span class="result-meta">Source: {d.sources.map((s: string, i: number) => (<>{i > 0 && ', '}<a href={s} rel="noopener">{new URL(s).hostname}</a></>))}</span>
+      </p>
+    )}
   </div>
 </Base>
