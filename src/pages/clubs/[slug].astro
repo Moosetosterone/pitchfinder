@@ -13,24 +13,25 @@ const affiliations = await Promise.all(d.affiliations.map((id: string) => getEnt
 const levelLabel = (l: string) =>
   l === 'MiddleSchool' ? 'Middle school' : l === 'HighSchool' ? 'High school' : l === 'SeniorClub' ? 'Senior club' : l;
 const sourceTypeLabel: Record<string, string> = {
-  PersonalVerification: 'Personal verification', GoverningBody: 'Governing body',
-  OfficialWebsite: 'Official website', OfficialFacebook: 'Official Facebook page',
-  TournamentResults: 'Tournament results', ClubAdministrator: 'Club administrator',
+  RugbyVirginia: 'Rugby Virginia', USARugby: 'USA Rugby', RugbyXplorer: 'RugbyXplorer',
+  GoverningBody: 'Governing body', OfficialWebsite: 'Official website',
+  OfficialFacebook: 'Official Facebook page', Instagram: 'Instagram',
+  EmailFromClub: 'Email from club', ClubAdministrator: 'Club administrator',
+  PersonalObservation: 'Personal observation', TournamentRegistration: 'Tournament registration',
+  TournamentResults: 'Tournament results', NewsArticle: 'News article',
 };
-const relationshipLabel: Record<string, string> = {
-  Coach: 'coach', DirectParticipant: 'direct participant', Parent: 'parent',
-  ClubFounder: 'club founder', ClubAdministrator: 'club administrator', Maintainer: 'maintainer',
+const statusLabel: Record<string, string> = {
+  Verified: 'Verified', NeedsReview: 'Needs review',
+  Unverified: 'Unverified', ConflictingEvidence: 'Conflicting evidence',
 };
-const confidenceRank: Record<string, number> = { High: 3, Medium: 2, Low: 1 };
-const verifications = d.verifications ?? [];
-// Derive an at-a-glance status from the strongest current evidence. High → Verified;
-// Medium → Needs review; only Low or nothing → Unverified. The evidence list below
-// always shows the full provenance regardless of this summary.
-const bestConfidence = verifications.reduce(
-  (max: number, v) => Math.max(max, v.confidence ? confidenceRank[v.confidence] : 0), 0);
-const overallStatus = bestConfidence >= 3 ? 'Verified' : bestConfidence >= 2 ? 'Needs review' : 'Unverified';
+const sources = d.sources ?? [];
+const sourceById: Record<string, (typeof sources)[number]> =
+  Object.fromEntries(sources.map((s) => [s.id, s]));
+const v = d.verification;
+// Verification status is an editorial conclusion, set explicitly — not derived.
+const overallStatus = v?.status ?? 'Unverified';
 // Warn if the club isn't confirmed operating (operating status) OR isn't verified
-// (confidence) — the two are tracked independently.
+// (editorial status) — the two axes are tracked independently.
 const needsCaution = d.activityStatus !== 'Active' || overallStatus !== 'Verified';
 const mapsUrl = d.latitude && d.longitude
   ? `https://www.google.com/maps/search/?api=1&query=${d.latitude},${d.longitude}`
@@ -81,29 +82,35 @@ const jsonLd = {
       {mapsUrl && <a class="btn ghost" href={mapsUrl} rel="noopener">Open in maps</a>}
     </div>
 
-    <section class="verification" aria-label="Why we believe this listing">
+    <section class="verification" aria-label="Sources and verification">
       <p>
-        <span class="verify-stamp">{overallStatus}</span>
-        <span class="result-meta">&nbsp; Listing reviewed {d.listingReviewedAt ?? d.lastVerified}</span>
+        <span class="verify-stamp">{statusLabel[overallStatus]}</span>
+        {v?.verifiedBy && <span class="result-meta">&nbsp; by {v.verifiedBy}</span>}
+        {v?.verifiedAt && <span class="result-meta">&nbsp; · {v.verifiedAt}</span>}
+        {d.listingReviewedAt && <span class="result-meta">&nbsp; · listing reviewed {d.listingReviewedAt}</span>}
       </p>
-      {verifications.length > 0 ? (
-        <ul class="evidence">
-          {verifications.map((v) => (
-            <li>
-              <strong>{sourceTypeLabel[v.sourceType]}</strong>
-              {v.verifier && <> — {v.verifier}{v.relationship ? ` (${relationshipLabel[v.relationship]})` : ''}</>}
-              {v.confidence && <> · {v.confidence} confidence</>}
-              {v.verifiedAt && <> · confirmed {v.verifiedAt}</>}
-              {v.evidence && <><br /><span class="result-meta">{v.evidence}</span></>}
-              {v.note && <><br /><span class="result-meta">{v.note}</span></>}
-              {v.url && <><br /><a href={v.url} rel="noopener">{new URL(v.url).hostname}</a></>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p class="result-meta">No verification evidence recorded yet.</p>
+      {v?.note && <p class="result-meta">{v.note}</p>}
+      {v && v.evidence.length > 0 && (
+        <p class="result-meta">Based on: {v.evidence.map((id: string, i: number) => (
+          <>{i > 0 && ', '}{sourceById[id] ? sourceTypeLabel[sourceById[id].type] : id}</>
+        ))}</p>
       )}
-      <p class="result-meta">Source{d.sources.length === 1 ? '' : 's'}: {d.sources.map((s: string, i: number) => (<>{i > 0 && ', '}<a href={s} rel="noopener">{new URL(s).hostname}</a></>))}</p>
+      {sources.length > 0 && (
+        <>
+          <p class="result-meta">Sources</p>
+          <ul class="evidence">
+            {sources.map((s) => (
+              <li>
+                <strong>{sourceTypeLabel[s.type]}</strong>
+                {s.observedAt && <> · observed {s.observedAt}</>}
+                {s.lastActivity && <> · last activity {s.lastActivity}</>}
+                {s.note && <><br /><span class="result-meta">{s.note}</span></>}
+                {s.url && <><br /><a href={s.url} rel="noopener">{new URL(s.url).hostname}</a></>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   </div>
 </Base>

@@ -1,28 +1,33 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// A single piece of verification evidence. Verification is treated as evidence,
-// not a yes/no flag: each entry answers WHO says the club is real/active, HOW they
-// know, WHEN they confirmed it, and how much weight it carries. Entries accumulate
-// (a governing-body listing, then a personal verification, later a club-admin claim).
-const verificationEntry = z.object({
-  sourceType: z.enum([
-    'PersonalVerification', // a named person with direct knowledge of the club
-    'GoverningBody',        // e.g. a Rugby Virginia directory listing
-    'OfficialWebsite',      // the club's or school's own site
-    'OfficialFacebook',     // the club's own social page
-    'TournamentResults',    // match / tournament records
-    'ClubAdministrator',    // the club claimed / confirmed its own listing
+// Sources and verification are DISTINCT concepts (ADR-014).
+//
+// A *source* is evidence — a place you could learn something about the club. It exists
+// whether or not anyone has reviewed it (a Facebook page is a source even if we've never
+// checked it). A *verification* is an editorial conclusion — what an editor decided after
+// reviewing one or more sources — and it *references* sources by id rather than
+// duplicating them, so a later verification can cite exactly what evidence supported it.
+const source = z.object({
+  id: z.string(),          // short local id, referenced by verification.evidence
+  type: z.enum([
+    'RugbyVirginia', 'USARugby', 'RugbyXplorer', 'GoverningBody',
+    'OfficialWebsite', 'OfficialFacebook', 'Instagram',
+    'EmailFromClub', 'ClubAdministrator', 'PersonalObservation',
+    'TournamentRegistration', 'TournamentResults', 'NewsArticle',
   ]),
-  verifier: z.string().optional(),   // who says it's true — a person's name or an organisation
-  relationship: z                    // how the verifier knows (mainly Personal/ClubAdministrator)
-    .enum(['Coach', 'DirectParticipant', 'Parent', 'ClubFounder', 'ClubAdministrator', 'Maintainer'])
-    .optional(),
-  verifiedAt: z.string(),            // when this was confirmed
-  confidence: z.enum(['High', 'Medium', 'Low']).optional(),
-  evidence: z.string().optional(),   // short description, e.g. "Fall 2026 registration page"
+  url: z.string().url().optional(),
+  observedAt: z.string().optional(),   // when we last looked at this source
+  lastActivity: z.string().optional(), // for pages/socials: date of the most recent activity seen
   note: z.string().optional(),
-  url: z.string().url().optional(),  // optional supporting link for this specific evidence
+});
+
+const verification = z.object({
+  status: z.enum(['Verified', 'NeedsReview', 'Unverified', 'ConflictingEvidence']),
+  verifiedAt: z.string(),
+  verifiedBy: z.string().optional(),         // editor who reached the conclusion
+  evidence: z.array(z.string()).default([]), // source ids that supported it
+  note: z.string().optional(),
 });
 
 const clubs = defineCollection({
@@ -49,15 +54,12 @@ const clubs = defineCollection({
     activityStatus: z.enum(['Active', 'Inactive', 'Historical']).default('Active'),
     // When we last audited the record (looked at it) — distinct from verifying the club.
     listingReviewedAt: z.string().optional(),
-    // The evidence behind this listing. Shown on the public page so users can see WHY
-    // we believe a club is real/active rather than trusting Pitchfinder blindly. The
-    // overall status ("Verified" / "Needs review" / "Unverified") is derived from the
-    // strongest current entry — see src/pages/clubs/[slug].astro.
-    verifications: z.array(verificationEntry).default([]),
-    // Legacy single-date field, superseded by listingReviewedAt + verifications.
-    // Retained (required) until a cleanup pass removes it; not read by any page.
-    lastVerified: z.string(),
-    sources: z.array(z.string().url()),
+    // Evidence we could learn about this club from — leads, official pages, socials,
+    // observations. Exists independently of whether anyone has reviewed it.
+    sources: z.array(source).default([]),
+    // The editorial conclusion after reviewing sources. Optional: a club may have
+    // sources logged before anyone has reviewed them. References sources by id.
+    verification: verification.optional(),
     notes: z.string().optional(),
   }),
 });
