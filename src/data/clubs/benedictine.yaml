@@ -13,6 +13,8 @@ stripe:
 - '#0A3B2E'
 - '#FFFFFF'
 activityStatus: Active
+listingReviewedAt: '2026-07-24'
+verificationStatus: Unverified
 lastVerified: '2026-07-24'
 sources:
 - https://rugbyva.org/clubs/

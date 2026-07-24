@@ -6,6 +6,7 @@ latitude: 38.8048
 longitude: -77.0469
 geocodingStatus: Approximate
 levels:
+- MiddleSchool
 - HighSchool
 affiliations:
 - rugby-virginia
@@ -13,10 +14,24 @@ stripe:
 - '#1B3A6B'
 - '#C8102E'
 activityStatus: Active
-lastVerified: '2026-07-24'
-sources:
-- https://rugbyva.org/clubs/
+websiteUrl: https://www.actitans.org/spring-sports/rugby-girls/
 socialUrls:
 - https://www.facebook.com/TC-Williams-Rugby-229123080505825/
 contactEmail: nick@alexandriarugby.com
-notes: Formerly T.C. Williams Rugby; Facebook page is the primary web presence.
+listingReviewedAt: '2026-07-24'
+verificationStatus: Verified
+verificationSource: OfficialWebsite
+verifiedAt: '2026-07-24'
+verificationNote: >-
+  Girls program confirmed active via the Alexandria City HS athletics site
+  (Spring 2026 activity listed; head coach Jeff Murphy). The club's older "TC
+  Williams Rugby" Facebook page is stale (last activity observed 2019) and
+  predates the school's 2021 renaming, so it is kept only as a historical/social
+  link, not as the primary source.
+lastVerified: '2026-07-24'
+sources:
+- https://www.actitans.org/spring-sports/rugby-girls/
+- https://rugbyva.org/clubs/
+notes: >-
+  Formerly T.C. Williams Rugby; school renamed to Alexandria City High School in
+  2021. Confirmed program is girls rugby (8th-12th grade).
