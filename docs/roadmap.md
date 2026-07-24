@@ -69,14 +69,16 @@ the core architecture.
 
 Tracked so they aren't lost; none blocks a phase.
 
-- **Decide `sources` vs `verifications`.** They now overlap — a verification entry
-  already carries a URL, type, confidence, and date. Merge into one structured list, or
-  keep `sources` as a thin "pages we looked at" set. See `verification.md` open questions.
-- **Remove legacy `lastVerified`.** Dead field; drop from schema and all records in a
-  cleanup commit.
-- **Richer verification derivation.** `ConflictingEvidence` status when high-confidence
-  entries disagree; a first-class per-source `lastActivity` date; a staleness report that
-  flags aging `verifiedAt` dates.
+- **`ConflictingEvidence` rendering.** The status exists; the detail view for sources
+  that disagree isn't specially designed yet.
+- **Editor identity + decision history.** One current `verification` per record today,
+  with prior decisions preserved in git. If verification volume grows, consider an editor
+  registry (ids → people) and a first-class decision log rather than relying on history.
+- **Staleness report.** `npm run verify` should flag aging `verifiedAt` dates and dormant
+  sources (via `lastActivity`), not just dead URLs.
+
+*(Resolved this cycle: `sources` vs `verification` split — ADR-014; legacy `lastVerified`
+removed.)*
 
 ## Explicit non-goals
 

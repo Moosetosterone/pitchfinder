@@ -1,12 +1,10 @@
 # Verification
 
 Verification is Pitchfinder's defining feature. A rugby directory dies from staleness,
-not absence — so every record carries not just facts but the **evidence** behind them:
-who says a club is real and active, how they know, when they checked, and how much that
-is worth. The public page shows this, so a seeker never has to trust us blindly.
+not absence — so every published fact should be traceable to the evidence behind it, and
+that evidence should be visible. A seeker never has to trust us blindly.
 
-This document defines what "verified" means and how evidence is recorded. The schema is
-`verificationEntry` in `src/content.config.ts`; the rendering is in
+The schema is `source` and `verification` in `src/content.config.ts`; the rendering is in
 `src/pages/clubs/[slug].astro`.
 
 ## Two independent axes
@@ -16,84 +14,110 @@ A club has two separate states. Folding them into one enum was a mistake we corr
 
 - **Operating status** (`activityStatus`) — *is the club running?* `Active`, `Inactive`,
   `Historical`. A fact about the club.
-- **Verification status** (derived) — *how sure are we?* `Verified`, `Needs review`,
-  `Unverified`. A fact about our *evidence*.
+- **Verification status** (`verification.status`) — *how sure are we?* `Verified`,
+  `NeedsReview`, `Unverified`, `ConflictingEvidence`. A fact about our review.
 
-So a club can be **Active + Unverified** (listed by the union; nobody has confirmed it
+A club can be **Active + Unverified** (listed by the union; nobody has confirmed it
 lately) or **Inactive + Verified** (we confirmed it folded). Both are honest states the
 old single-enum model could not express.
 
-## Verification is evidence, not a flag
+## Sources and verification are different things (ADR-014)
 
-Each club holds a `verifications` list. Every entry answers three questions:
+This is the core distinction.
 
-1. **Who says this is true?** — `verifier` (a person or an organization)
-2. **How do they know?** — `sourceType`, plus `relationship` for people
-3. **When was it confirmed?** — `verifiedAt`
+- A **source** is *evidence* — a place you could learn something about the club. It
+  exists whether or not anyone has reviewed it. A Facebook page is a source even if we
+  have never opened it. Sources accumulate over time and are never silently dropped.
+- A **verification** is an *editorial conclusion* — what an editor decided after reviewing
+  one or more sources. It records the status, who reached it, when, and a `note` — and it
+  **references sources by id** (`evidence: [rv, school]`) rather than duplicating them.
 
-…plus `confidence`, a short `evidence` string, an optional `note`, and an optional
-`url`. Evidence **accumulates**: a governing-body listing, later a personal
-verification, later a club-administrator claim can all sit on one record. The shown
-status is **derived from the strongest current entry** — never stored on its own, so it
-cannot drift from the evidence it summarizes.
+Why keep them apart: six months from now a club's Facebook page may change, but you must
+not lose the fact that your July verification rested on three specific sources. And if
+someone challenges a listing, you can show the exact decision *and* the exact evidence
+that supported it. (Prior verifications live in git history — the audit trail — so the
+record carries a single current `verification`, not a growing log.)
 
-## Confidence hierarchy
+```yaml
+sources:
+  - id: rv
+    type: RugbyVirginia
+    url: https://rugbyva.org/clubs/
+    observedAt: '2026-07-24'
+  - id: school
+    type: OfficialWebsite
+    url: https://www.actitans.org/spring-sports/rugby-girls/
+    observedAt: '2026-07-24'
+    note: Girls program listed with Spring 2026 activity.
 
-| Confidence | Meaning | Derived status |
+verification:
+  status: Verified
+  verifiedAt: '2026-07-24'
+  verifiedBy: Nick Moose
+  evidence: [school]        # references sources by id, never duplicates them
+  note: Confirmed active via the school athletics site.
+```
+
+## Source types and what they support
+
+| `type` | What it establishes | Enough for `Verified` alone? |
 |---|---|---|
-| **High** | Direct, current knowledge — a named person involved with the club, the club itself, or an official page showing current-season activity | Verified |
-| **Medium** | Credible but indirect or slightly dated — a recent tournament result, an official page with no clear current-season signal | Needs review |
-| **Low** | Weak or stale — a directory listing (existence only), or an official page/social account with no recent activity | Unverified |
-| *(none)* | No evidence recorded yet | Unverified |
+| `PersonalObservation` | A named person with direct knowledge saw the club operating | Yes — but never anonymous; name the observer and relationship in `note` |
+| `ClubAdministrator` | The club confirmed its own listing (Phase 4 claims) | Yes |
+| `OfficialWebsite` | The club/school's own site, ideally showing current-season activity | Yes when current; weaker if undated |
+| `EmailFromClub` | Direct correspondence from the club | Yes |
+| `TournamentRegistration` / `TournamentResults` | The club is entered in / played a recent event | Usually — strong activity signal |
+| `RugbyVirginia` / `USARugby` / `RugbyXplorer` / `GoverningBody` | The club is *known* to a governing body | No — confirms existence, not current detail. The RVA directory carried ≥2 wrong links (Alexandria's dead FB, Summit's cross-linked out-of-state school) |
+| `OfficialFacebook` / `Instagram` | A social presence; record `lastActivity` | Only if recently active. Dormant since 2019 → not evidence of an active club |
+| `NewsArticle` | Third-party coverage | Depends on recency and specificity |
 
-Confidence is a **human judgment set per entry**. It is where staleness is encoded: a
-Facebook page with no posts since 2019 is Low, even though Facebook is an "official"
-channel.
+Record `observedAt` (when we looked) on every source, and `lastActivity` on pages/socials
+so staleness is explicit rather than implied.
 
-## Source types and what they are worth
+## Reaching a verification status
 
-| `sourceType` | Typical confidence | Notes |
-|---|---|---|
-| `PersonalVerification` | High | A named person with direct knowledge. Legitimate and strong — but never anonymous. Record `verifier` and `relationship` (Coach, Parent, ClubFounder, DirectParticipant, Maintainer, ClubAdministrator). |
-| `ClubAdministrator` | High | The club confirmed its own listing (Phase 4 claims). Another evidence type, not a trust bypass. |
-| `OfficialWebsite` | High–Medium | The club's or school's own site. Confidence drops with staleness; cite the current-season signal, not just the URL. |
-| `TournamentResults` | Medium | The club fielded a team recently — a strong signal of activity. |
-| `GoverningBody` | Low–Medium | A Rugby Virginia directory listing. Confirms the club is *known*, not that details are current — the RVA directory carried at least two wrong links (Alexandria's dead Facebook page, Summit's cross-linked out-of-state school). Never enough alone to mark Verified. |
-| `OfficialFacebook` | Varies | Record the last observed activity in `evidence`. A page dormant since 2019 is Low. |
+The editor weighs the sources and records a conclusion:
+
+- **Verified** — at least one source that establishes *current* operation (see table),
+  reviewed recently. Cite it in `evidence`.
+- **NeedsReview** — some credible but dated or indirect evidence; worth a human look.
+- **Unverified** — only existence-level evidence (a governing-body listing) or nothing
+  reviewed yet. This is the honest default for directory-seeded records.
+- **ConflictingEvidence** — sources disagree (e.g. an active registration page and a
+  member listing marking the club defunct). Say so rather than picking silently.
 
 ## Acceptable evidence, by case
 
 - **First-hand knowledge.** Legitimate and often the *strongest* source — but never
-  hidden. Record it as `PersonalVerification` with the verifier's name and relationship.
-  Example: Summit Academy VA, confirmed by a maintainer whose child plays on the team.
-- **Governing-body listings.** Good for existence, weak for detail. Low confidence with
-  a note that specifics are unconfirmed.
-- **Official sites / registration pages.** Strong when they show current-season activity
-  ("Fall 2026 registration"). Cite the specific evidence.
-- **Stale sources.** Do not delete them — *demote* them. A dead Facebook page is
-  Low-confidence evidence shown alongside stronger evidence (Alexandria: live school
-  page High + legacy Facebook page Low). Hiding staleness is the dishonesty we avoid.
+  hidden. Log it as a `PersonalObservation` source naming the observer and their
+  relationship, and cite it in the verification. Example: Summit Academy VA, verified by
+  Nick Moose, parent of a player.
+- **Governing-body listings.** Good for existence, weak for detail. `Unverified` with a
+  note that specifics are unconfirmed; never `Verified` on their own.
+- **Stale sources.** Do not delete them — keep them as sources with `lastActivity` set,
+  and simply don't cite them as verification evidence. Alexandria keeps its 2019 Facebook
+  page as a dormant source alongside the live school site that actually verifies it.
 - **Club claims.** When listing-claiming ships (Phase 4), a club confirming itself is a
-  `ClubAdministrator` entry — evidence, subject to the same visibility as any other.
+  `ClubAdministrator` source and a new verification — evidence, not a trust bypass.
 - **Historical clubs.** A club that has folded is `activityStatus: Historical`, kept for
-  the graph and institutional memory, with evidence of when and how it ended. We do not
-  delete history.
+  the graph and institutional memory, with a source documenting when and how it ended.
+  We do not delete history.
 
 ## What "verified" is *not*
 
-- Not "we edited the record today." Fixing a typo updates `listingReviewedAt`, not
+- Not "we edited the record today." Fixing a typo updates `listingReviewedAt`, not the
   verification. Reviewing a listing and verifying a club are different acts.
-- Not permanent. Confidence decays and `verifiedAt` dates age. (Planned: a staleness
-  report that flags entries past a threshold.)
-- Not one authority's say-so presented as fact. The evidence is always on the page.
+- Not permanent. `verifiedAt` dates age; a re-review may downgrade the status. (Planned: a
+  staleness report that flags aging verifications.)
+- Not one authority's say-so shown as fact. The cited sources are always on the page.
 
 ## Open questions
 
-- **`sources` vs `verifications`.** `sources: url[]` predates the evidence model and now
-  overlaps it — a `verificationEntry` already carries `url`, `sourceType`, `confidence`,
-  and `verifiedAt`. Whether to merge them (structured sources *are* verifications) is an
-  open decision; see roadmap.
-- **`ConflictingEvidence`.** Two high-confidence entries that disagree should derive a
-  distinct status; not yet implemented.
-- **Per-source `lastActivity`.** Currently folded into the `evidence` string; may become
-  a first-class field.
+- **`ConflictingEvidence` rendering.** The status exists; the detail view for disagreeing
+  sources is not specially designed yet.
+- **Multiple verifications / editor identities.** Today one current `verification` per
+  record, with history in git. If verification volume grows, an explicit editor registry
+  (ids → people) and a decision log may be worth first-classing.
+- **`sources` and contact fields.** `websiteUrl` / `socialUrls` (contact links shown to
+  seekers) can duplicate a source URL. Kept separate deliberately — one is how you *reach*
+  the club, the other is evidence we *reviewed* — but the overlap is worth watching.

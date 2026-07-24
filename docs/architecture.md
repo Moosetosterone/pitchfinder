@@ -43,7 +43,7 @@ is the one signature element; everything else stays quiet.
   a "rugby club in Culpeper VA" page must be crawlable HTML.
 - **The maintenance loop is the product.** Git-tracked YAML makes every data change
   reviewable, attributable, and revertible. Provenance is schema, not convention:
-  `verifications`, `listingReviewedAt`, and `sources` are validated fields
+  `sources`, `verification`, and `listingReviewedAt` are validated fields
   (see `data-model.md`, `verification.md`).
 - **Cost and durability.** A static site costs ~nothing to host and cannot rot from
   an unpatched backend. A volunteer-scale project must survive periods of neglect.
@@ -54,7 +54,8 @@ is the one signature element; everything else stays quiet.
   the repo. Set the production domain in `astro.config.mjs` first (sitemap and
   canonical URLs depend on it).
 - Corrections arrive by email → human verifies against an official source → edits
-  YAML, adding or updating a `verifications` entry (who / how / when) in the same commit.
+  YAML, adding a `source` and/or updating the `verification` (who / when / on what
+  evidence) in the same commit.
 - Planned: `npm run verify` (HEAD-checks every stored URL, reports records older
   than 90 days). Freshness is monitored, not assumed.
 

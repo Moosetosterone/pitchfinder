@@ -223,9 +223,9 @@ field must pass this five-minute test; a shape that fails it is rejected even wh
 more "correct."
 
 **Consequences.** Constrains the data model toward flat, legible YAML over deep
-structure. The `verifications` evidence list is the standing tension point — the most
-complex shape in the model — which is why it is kept shallow and carries inline schema
-comments (ADR-013). Trades some normalization for approachability, deliberately, because
+structure. The `sources` and `verification` shapes are the standing tension point — the
+most complex part of the model — which is why they are kept shallow and carry inline
+schema comments (ADR-014). Trades some normalization for approachability, deliberately, because
 contributors are the scarce resource, not disk or elegance.
 
 ---
@@ -255,6 +255,64 @@ underlying error: editing a record and verifying a club are different acts.
 
 **Consequences.** Users see *why* we believe each listing, not a bare stamp — provenance
 becomes visible product surface. First-hand founder knowledge is a legitimate, attributed
-source (`PersonalVerification`) rather than a hidden edit. Cost: the model's most complex
-structure, held in check by ADR-012. Open question: `sources: url[]` now overlaps
-`verifications[].url` — whether to merge them is deferred (see roadmap).
+source rather than a hidden edit. Cost: the model's most complex structure, held in check
+by ADR-012.
+
+*Mechanism refined by ADR-014: the single `verifications[]` list (with status derived
+from per-entry confidence) was split into distinct `sources` and `verification` shapes —
+evidence versus editorial conclusion. This split — operating status separate from
+verification — stands.*
+
+---
+
+## ADR-014 — Sources and verification are distinct: evidence vs editorial conclusion
+**Status:** Accepted · 2026-07 · refines ADR-013
+
+**Context.** ADR-013 modeled verification as one `verifications[]` list of evidence
+entries, with status derived from a per-entry confidence grade. Working the RVA data
+showed the list fused two different things: the *evidence* (which exists whether or not
+anyone has reviewed it, and accumulates over time) and the *editorial judgment* about that
+evidence. Fusing them loses information — when a source later changes you cannot see what a
+past verification actually rested on, and a challenged listing cannot cleanly show "here is
+the decision, and here is exactly the evidence behind it."
+
+**Decision.** Split them.
+- **`sources[]`** — evidence. Each: `id`, `type`, `url?`, `observedAt?`, `lastActivity?`,
+  `note?`. A source is a place you could learn about the club; it exists independent of
+  review and is never silently dropped.
+- **`verification`** — one editorial conclusion: `status` (Verified / NeedsReview /
+  Unverified / ConflictingEvidence), `verifiedAt`, `verifiedBy?`, `note?`, and
+  `evidence: [source ids]` that *references* sources rather than duplicating them.
+- Status is set editorially, not derived. Operating status (`activityStatus`) stays
+  separate (ADR-013). Prior verifications live in git history, so the record carries one
+  current `verification`, not a growing log.
+
+**Consequences.** A verification always shows exactly which sources supported it; sources
+survive when a page changes; stale sources (a dormant Facebook page) are retained but
+simply not cited as evidence. Removed the derived-confidence machinery and the legacy
+`lastVerified` field. Stays legible (ADR-012): two shallow lists a volunteer can read.
+Supersedes ADR-013's *mechanism*; its operating-vs-verification split stands.
+
+---
+
+## ADR-015 — A directory built on an evidence-backed knowledge base
+**Status:** Accepted · 2026-07 · complements ADR-001
+
+**Context.** The system increasingly models claims, evidence, provenance, and editorial
+review — more than a directory's "where are they?" That raised whether to amend ADR-001
+(directory-first). But an ADR preserves why a choice was correct *at the time*, and
+ADR-001 is still correct: it protects the product from sprawling into a CRM, a
+league-management platform, a social network, or a scheduling app. The knowledge-base
+nature is not a reversal of that discipline — it is *how* the directory is built.
+
+**Decision.** Leave ADR-001 unchanged. State the deeper philosophy separately: although
+the public product presents as a **directory**, the underlying system is a curated,
+**evidence-backed knowledge base** — every published fact traceable to its supporting
+evidence. The user experiences a directory; the data model is a knowledge base; search is
+the experience layer over both.
+
+**Consequences.** Preserves ADR-001's scope discipline while naming the engineering
+ambition that makes the data hard to copy (the ADR-006 moat). A litmus test for future
+features: does it serve evidence, provenance, and traceability (fits), or does it turn
+Pitchfinder into a management platform (does not) — regardless of the knowledge-base
+framing.

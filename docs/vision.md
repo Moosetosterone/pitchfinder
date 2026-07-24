@@ -1,6 +1,12 @@
 # Vision
 
-> **Coverage and provenance beat features.** Every fact carries its origin.
+> **Pitchfinder is a directory built on a curated, evidence-backed knowledge base of
+> rugby organizations.** Coverage and provenance beat features — every fact carries its
+> origin.
+
+The user experiences a **directory**; the data model is a **knowledge base**. That
+separation is deliberate (ADR-001, ADR-015): the product stays a focused directory, while
+underneath it models claims, evidence, provenance, and editorial review.
 
 ## The problem
 
