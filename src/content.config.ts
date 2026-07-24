@@ -43,7 +43,10 @@ const clubs = defineCollection({
     contactEmail: z.string().optional(),
     affiliations: z.array(z.string()),
     stripe: z.array(z.string()).length(2).optional(),
-    activityStatus: z.enum(['Active', 'InactiveVerify', 'Defunct']).default('Active'),
+    // Operating status ONLY — is the club running? Confidence lives separately in
+    // `verifications` (see verification.md). A club can be Active+Unverified or
+    // Inactive+Verified; never fold the two ideas into one enum.
+    activityStatus: z.enum(['Active', 'Inactive', 'Historical']).default('Active'),
     // When we last audited the record (looked at it) — distinct from verifying the club.
     listingReviewedAt: z.string().optional(),
     // The evidence behind this listing. Shown on the public page so users can see WHY

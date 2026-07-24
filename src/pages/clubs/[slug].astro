@@ -29,7 +29,9 @@ const verifications = d.verifications ?? [];
 const bestConfidence = verifications.reduce(
   (max: number, v) => Math.max(max, v.confidence ? confidenceRank[v.confidence] : 0), 0);
 const overallStatus = bestConfidence >= 3 ? 'Verified' : bestConfidence >= 2 ? 'Needs review' : 'Unverified';
-const needsCaution = d.activityStatus === 'InactiveVerify' || overallStatus !== 'Verified';
+// Warn if the club isn't confirmed operating (operating status) OR isn't verified
+// (confidence) — the two are tracked independently.
+const needsCaution = d.activityStatus !== 'Active' || overallStatus !== 'Verified';
 const mapsUrl = d.latitude && d.longitude
   ? `https://www.google.com/maps/search/?api=1&query=${d.latitude},${d.longitude}`
   : undefined;
