@@ -22,6 +22,8 @@ sources:
   observedAt: '2026-07-24'
 verification:
   status: Unverified
+  method: DirectoryImport
+  performedBy: pitchfinder-editorial
   verifiedAt: '2026-07-24'
   evidence:
   - rv

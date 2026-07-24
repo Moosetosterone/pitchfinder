@@ -37,13 +37,14 @@ sources:
   note: Legacy "TC Williams Rugby" page; predates the 2021 renaming. Dormant.
 verification:
   status: Verified
+  method: OfficialSourceReview
+  performedBy: pitchfinder-editorial
   verifiedAt: '2026-07-24'
-  verifiedBy: Nick Moose
   evidence:
   - school
   note: >-
     Confirmed active via the school athletics site (current-season activity). The legacy
-    Facebook page is retained only as a dormant source.
+    Facebook page is retained only as a dormant source. Not yet personally approved.
 notes: >-
   Formerly T.C. Williams Rugby; school renamed to Alexandria City High School in
   2021. Confirmed program is girls rugby (8th-12th grade).
