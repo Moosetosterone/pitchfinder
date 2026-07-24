@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const orgs = await getCollection('organizations');
+const clubs = (await getCollection('clubs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const roots = orgs.filter((o) => o.data.parents.length === 0);
+const childrenOf = (id: string) => orgs.filter((o) => o.data.parents.includes(id));
+const clubsOf = (id: string) => clubs.filter((c) => c.data.affiliations.includes(id));
+---
+<Base title="Browse rugby by union — Pitchfinder" description="The structure of rugby in Virginia, top down: USA Rugby, Rugby Virginia, and every affiliated club." current="browse">
+  <section class="hero wrap">
+    <h1>Browse by union</h1>
+    <p>Rugby's organizational structure, top down. Clubs can belong to more than one body — this view follows governance affiliations.</p>
+  </section>
+  <div class="wrap">
+    <ul class="tree">
+      {roots.map((root) => (
+        <li>
+          <span class="org"><a href={`/orgs/${root.id}/`}>{root.data.name}</a></span>
+          <span class="org-type">{root.data.organizationType.replace(/([A-Z])/g, ' $1').trim()}</span>
+          <ul>
+            {childrenOf(root.id).map((child) => (
+              <li>
+                <span class="org"><a href={`/orgs/${child.id}/`}>{child.data.name}</a></span>
+                <span class="org-type">{child.data.organizationType.replace(/([A-Z])/g, ' $1').trim()}</span>
+                <ul>
+                  {clubsOf(child.id).map((club) => (
+                    <li><a href={`/clubs/${club.id}/`}>{club.data.name}</a> <span class="org-type">{club.data.city}</span></li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

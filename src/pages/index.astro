@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ClubCard from '../components/ClubCard.astro';
+const clubs = (await getCollection('clubs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const levelFilters = [
+  ['Youth', 'Youth'],
+  ['MiddleSchool', 'Middle school'],
+  ['HighSchool', 'High school'],
+  ['SeniorClub', 'Senior'],
+];
+---
+<Base title="Pitchfinder — find a rugby club in Virginia" description="Every Rugby Virginia club in one place: youth, middle school, and high school rugby programs across Virginia, with contacts and locations." current="find">
+  <section class="hero wrap">
+    <h1>Find a rugby club in Virginia</h1>
+    <p>
+      Every club under Rugby Virginia, in one place — verified against official sources.
+      Search by name or town, filter by age level, or sort by what's closest to you.
+    </p>
+  </section>
+
+  <section class="wrap" aria-label="Club search">
+    <div class="toolbar">
+      <input class="search" id="q" type="search" placeholder="Search club or town" aria-label="Search clubs by name or town" />
+      <div class="chips" role="group" aria-label="Filter by level">
+        {levelFilters.map(([value, label]) => (
+          <button class="chip" type="button" data-level={value} aria-pressed="false">{label}</button>
+        ))}
+      </div>
+    </div>
+    <div class="locate-row">
+      <button class="locate" id="near-me" type="button">Sort by distance from me</button>
+      <span class="result-meta" id="result-meta">{clubs.length} clubs · A–Z</span>
+    </div>
+
+    <ul class="club-grid" id="club-list">
+      {clubs.map((club) => <ClubCard club={club} />)}
+    </ul>
+  </section>
+
+  <script>
+    const list = document.getElementById('club-list')!;
+    const cards = Array.from(list.querySelectorAll<HTMLElement>('.club-card'));
+    const q = document.getElementById('q') as HTMLInputElement;
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+    const meta = document.getElementById('result-meta')!;
+    const nearBtn = document.getElementById('near-me') as HTMLButtonElement;
+    let sortMode = 'A–Z';
+
+    function apply() {
+      const term = q.value.trim().toLowerCase();
+      const active = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.level!);
+      let shown = 0;
+      for (const card of cards) {
+        const matchTerm = !term || card.dataset.name!.includes(term) || card.dataset.city!.includes(term);
+        const levels = card.dataset.levels!.split(',');
+        const matchLevel = active.length === 0 || active.some((l) => levels.includes(l));
+        const show = matchTerm && matchLevel;
+        card.style.display = show ? '' : 'none';
+        if (show) shown++;
+      }
+      meta.textContent = `${shown} club${shown === 1 ? '' : 's'} · ${sortMode}`;
+    }
+
+    q.addEventListener('input', apply);
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        apply();
+      })
+    );
+
+    function haversine(lat1: number, lng1: number, lat2: number, lng2: number) {
+      const R = 3958.8, toRad = (d: number) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    nearBtn.addEventListener('click', () => {
+      if (!('geolocation' in navigator)) { nearBtn.textContent = 'Location unavailable in this browser'; return; }
+      nearBtn.textContent = 'Locating…';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          cards
+            .map((card) => {
+              const lat = parseFloat(card.dataset.lat || '');
+              const lng = parseFloat(card.dataset.lng || '');
+              const dist = Number.isFinite(lat) && Number.isFinite(lng) ? haversine(latitude, longitude, lat, lng) : Infinity;
+              const el = card.querySelector('.distance');
+              if (el && Number.isFinite(dist)) el.textContent = ` · ~${Math.round(dist)} mi`;
+              return { card, dist };
+            })
+            .sort((a, b) => a.dist - b.dist)
+            .forEach(({ card }) => list.appendChild(card));
+          sortMode = 'nearest first';
+          nearBtn.textContent = 'Sorted by distance';
+          nearBtn.disabled = true;
+          apply();
+        },
+        () => { nearBtn.textContent = 'Location permission needed — try again'; }
+      );
+    });
+  </script>
+</Base>

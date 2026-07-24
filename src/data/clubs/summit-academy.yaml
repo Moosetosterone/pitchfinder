@@ -1,0 +1,23 @@
+name: Summit Academy High School Rugby
+city: Fredericksburg
+region: VA
+country: USA
+latitude: 38.2793
+longitude: -77.5411
+geocodingStatus: Approximate
+levels:
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#1F3B57'
+- '#C9A227'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+socialUrls:
+- https://www.facebook.com/SummitHSRugby
+contactEmail: bwilliamson@thesummitva.org
+notes: School program in the Fredericksburg area; Facebook page is the primary web
+  presence.

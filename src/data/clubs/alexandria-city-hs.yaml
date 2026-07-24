@@ -1,0 +1,22 @@
+name: Alexandria City High School Rugby
+city: Alexandria
+region: VA
+country: USA
+latitude: 38.8048
+longitude: -77.0469
+geocodingStatus: Approximate
+levels:
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#1B3A6B'
+- '#C8102E'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+socialUrls:
+- https://www.facebook.com/TC-Williams-Rugby-229123080505825/
+contactEmail: nick@alexandriarugby.com
+notes: Formerly T.C. Williams Rugby; Facebook page is the primary web presence.

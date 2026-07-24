@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const orgs = await getCollection('organizations');
+  return orgs.map((org) => ({ params: { slug: org.id }, props: { org } }));
+}
+
+const { org } = Astro.props;
+const d = org.data;
+const clubs = (await getCollection('clubs'))
+  .filter((c) => c.data.affiliations.includes(org.id))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Base title={`${d.name} — Pitchfinder`} description={d.description ?? `${d.name} and its affiliated rugby clubs.`}>
+  <section class="detail-hero" style="background: var(--pitch-deep); border-bottom: 6px solid var(--gold);">
+    <div class="wrap">
+      <h1>{d.name}</h1>
+      <div class="sub">{d.organizationType.replace(/([A-Z])/g, ' $1').trim()}</div>
+    </div>
+  </section>
+  <div class="wrap">
+    {d.description && <p style="max-width: 46rem;">{d.description}</p>}
+    <table class="facts">
+      <tbody>
+        {d.websiteUrl && <tr><th scope="row">Website</th><td><a href={d.websiteUrl} rel="noopener">{d.websiteUrl}</a></td></tr>}
+        {d.contactEmail && <tr><th scope="row">Contact</th><td><a href={`mailto:${d.contactEmail}`}>{d.contactEmail}</a></td></tr>}
+        <tr><th scope="row">Affiliated clubs</th><td>{clubs.length}</td></tr>
+      </tbody>
+    </table>
+    {clubs.length > 0 && (
+      <>
+        <h2 style="font-family: var(--display); text-transform: uppercase; font-size: 1.1rem;">Clubs</h2>
+        <ul>
+          {clubs.map((club) => (
+            <li><a href={`/clubs/${club.id}/`}>{club.data.name}</a> — {club.data.city}, {club.data.region}</li>
+          ))}
+        </ul>
+      </>
+    )}
+    <p><span class="verify-stamp">Last verified {d.lastVerified}</span></p>
+  </div>
+</Base>

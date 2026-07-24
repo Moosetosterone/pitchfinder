@@ -1,0 +1,9 @@
+name: USA Rugby
+shortName: USA Rugby
+organizationType: NationalGoverningBody
+parents: []
+websiteUrl: https://usa.rugby/
+description: The national governing body for rugby union in the United States.
+lastVerified: '2026-07-24'
+sources:
+- https://usa.rugby/

@@ -1,0 +1,22 @@
+name: Battlefield Rugby
+city: Fredericksburg
+region: VA
+country: USA
+latitude: 38.3032
+longitude: -77.4605
+geocodingStatus: Approximate
+levels:
+- Youth
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#2E5339'
+- '#C9A227'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+contactEmail: battlefieldrugby@gmail.com
+notes: No website found on the RVA clubs page; email is the contact path. Verify age
+  brackets.

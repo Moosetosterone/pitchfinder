@@ -1,0 +1,26 @@
+---
+interface Props { club: any; }
+const { club } = Astro.props;
+const d = club.data;
+---
+<li
+  class="club-card"
+  data-name={d.name.toLowerCase()}
+  data-city={d.city.toLowerCase()}
+  data-levels={d.levels.join(',')}
+  data-lat={d.latitude}
+  data-lng={d.longitude}
+>
+  <div class="hoops" aria-hidden="true">
+    <span style={`background:${d.stripe?.[0] ?? 'var(--pitch)'}`}></span>
+    <span style={`background:${d.stripe?.[1] ?? 'var(--gold)'};border-top:1px solid var(--line);border-bottom:1px solid var(--line)`}></span>
+    <span style={`background:${d.stripe?.[0] ?? 'var(--pitch)'}`}></span>
+  </div>
+  <div class="body">
+    <h2><a href={`/clubs/${club.id}/`}>{d.name}</a></h2>
+    <div class="levels">
+      {d.levels.map((l: string) => <span class="level-tag">{l === 'MiddleSchool' ? 'Middle school' : l === 'HighSchool' ? 'High school' : l === 'SeniorClub' ? 'Senior' : l}</span>)}
+    </div>
+    <span class="meta">{d.city}, {d.region}<span class="distance"></span></span>
+  </div>
+</li>

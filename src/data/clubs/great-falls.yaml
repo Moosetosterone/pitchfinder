@@ -1,0 +1,22 @@
+name: Great Falls Rugby
+city: Great Falls
+region: VA
+country: USA
+latitude: 39.0043
+longitude: -77.2883
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#1D3C34'
+- '#9BC53D'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+websiteUrl: http://www.greatfallsrugby.com/
+contactEmail: gary@coetzee.us

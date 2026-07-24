@@ -1,0 +1,22 @@
+name: 757 Rugby Academy
+city: Norfolk
+region: VA
+country: USA
+latitude: 36.8508
+longitude: -76.2859
+geocodingStatus: Approximate
+levels:
+- Youth
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#0B2545'
+- '#F2C14E'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+websiteUrl: https://www.757rugbyacademy.com/
+contactEmail: 757rugbyacademy@gmail.com
+notes: Serves the Hampton Roads / 757 area. Confirm age brackets with the club.

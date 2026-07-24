@@ -1,0 +1,22 @@
+name: Western Suburbs Rugby
+city: Fairfax
+region: VA
+country: USA
+latitude: 38.8462
+longitude: -77.3064
+geocodingStatus: Approximate
+levels:
+- Youth
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#00693E'
+- '#FFD200'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+contactEmail: bevilacquamj@gmail.com
+notes: No website found on the RVA clubs page. City is approximate; verify location
+  and age brackets.

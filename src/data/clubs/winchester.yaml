@@ -1,0 +1,21 @@
+name: Winchester Rugby
+city: Winchester
+region: VA
+country: USA
+latitude: 39.1857
+longitude: -78.1633
+geocodingStatus: Approximate
+levels:
+- Youth
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#7B1E3B'
+- '#FFFFFF'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+contactEmail: anna.moffett.thompson@gmail.com
+notes: No website found on the RVA clubs page. Verify age brackets.

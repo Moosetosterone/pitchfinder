@@ -1,0 +1,21 @@
+name: Holy Family Academy Rugby
+city: Manassas
+region: VA
+country: USA
+latitude: 38.7509
+longitude: -77.4753
+geocodingStatus: Approximate
+levels:
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#26418F'
+- '#F0F0F0'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+websiteUrl: https://holyfamilyacademy.net/about/athletics/
+contactEmail: mowoltering@holyfamilyacademy.net
+notes: School program. City is the school's location; verify.

@@ -1,0 +1,23 @@
+name: Fort Hunt Rugby
+city: Alexandria
+region: VA
+country: USA
+latitude: 38.7365
+longitude: -77.058
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#003057'
+- '#C8102E'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+websiteUrl: http://forthuntrugby.com/
+contactEmail: rugby@forthuntrugby.com
+notes: Boys and girls programs; based in the Fort Hunt area of Fairfax County.

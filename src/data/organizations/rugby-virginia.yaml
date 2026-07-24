@@ -1,0 +1,14 @@
+name: Rugby Virginia
+shortName: RVA
+organizationType: StateBasedRugbyOrganization
+parents:
+- usa-rugby
+websiteUrl: https://rugbyva.org/
+contactEmail: info@rugbyva.org
+description: The state-based rugby organization for boys and girls youth and high
+  school rugby in Virginia. Players register with USA Youth and High School through
+  RugbyXplorer via their local club.
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/players/
+- https://rugbyva.org/clubs/

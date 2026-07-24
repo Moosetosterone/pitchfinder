@@ -1,0 +1,20 @@
+name: Benedictine High School Rugby
+city: Richmond
+region: VA
+country: USA
+latitude: 37.5407
+longitude: -77.436
+geocodingStatus: Approximate
+levels:
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#0A3B2E'
+- '#FFFFFF'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+contactEmail: bwilliamson@bcprva.org
+notes: School program. No standalone rugby site found on the RVA clubs page.

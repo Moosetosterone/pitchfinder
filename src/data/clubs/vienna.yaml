@@ -1,0 +1,23 @@
+name: Vienna Youth Rugby
+city: Vienna
+region: VA
+country: USA
+latitude: 38.9012
+longitude: -77.2653
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#5B2A86'
+- '#FFFFFF'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+shortName: VYI Rugby
+websiteUrl: http://vyi.org/?org=VYIRugby.org
+contactEmail: rugby@vyi.org

@@ -1,0 +1,25 @@
+name: Springfield-South County Youth Club Rugby (West End)
+city: Springfield
+region: VA
+country: USA
+latitude: 38.7893
+longitude: -77.1872
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#0B6E4F'
+- '#FFFFFF'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+shortName: SYC West End
+websiteUrl: http://www.sycva.com/rugby
+contactEmail: rugby@sycva.com
+notes: Tackle and tag rugby, PreK through 12th grade; governed by USA Rugby, Rugby
+  Virginia, and the Chesapeake Conference for HS/MS girls.

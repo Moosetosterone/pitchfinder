@@ -1,0 +1,23 @@
+name: Culpeper Youth Rugby
+city: Culpeper
+region: VA
+country: USA
+latitude: 38.4732
+longitude: -77.9961
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#14452F'
+- '#E4B31C'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+shortName: CYRFC
+websiteUrl: http://www.cyrfc.org/
+contactEmail: culpeperyouthrugby@gmail.com

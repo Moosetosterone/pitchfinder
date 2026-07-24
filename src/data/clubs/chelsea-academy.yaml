@@ -1,0 +1,20 @@
+name: Chelsea Academy Rugby
+city: Front Royal
+region: VA
+country: USA
+latitude: 38.9182
+longitude: -78.1946
+geocodingStatus: Approximate
+levels:
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#12294B'
+- '#B79B5B'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+contactEmail: cvanderwoude@chelseaacademy.org
+notes: School program. City is the school's location; verify.

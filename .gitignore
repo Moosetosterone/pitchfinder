@@ -1,0 +1,21 @@
+node_modules/
+
+# build output
+dist/
+
+# Astro
+.astro/
+
+# environment
+.env
+.env.*
+
+# editor
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# logs
+npm-debug.log*

@@ -1,0 +1,22 @@
+name: Alexandria Youth Rugby
+city: Alexandria
+region: VA
+country: USA
+latitude: 38.8048
+longitude: -77.0469
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#8C1D40'
+- '#FFFFFF'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+websiteUrl: http://www.alexandriarugby.com/
+contactEmail: mhardiman@alexandriarugby.com

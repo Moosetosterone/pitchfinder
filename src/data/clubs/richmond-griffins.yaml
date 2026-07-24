@@ -1,0 +1,22 @@
+name: Richmond Griffins Rugby
+city: Richmond
+region: VA
+country: USA
+latitude: 37.5407
+longitude: -77.436
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#4B0F1E'
+- '#D4AF37'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+websiteUrl: https://richmondgriffins.com/
+contactEmail: jsmith@richmondgriffins.com

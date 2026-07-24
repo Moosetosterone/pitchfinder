@@ -1,0 +1,24 @@
+name: Southwestern Youth Association Rugby
+city: Centreville
+region: VA
+country: USA
+latitude: 38.8404
+longitude: -77.4289
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+affiliations:
+- rugby-virginia
+stripe:
+- '#0E4C92'
+- '#F9A602'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+shortName: SYA Rugby
+websiteUrl: http://www.syarugby.org/
+contactEmail: commissioner@syarugby.org
+notes: Serves Centreville, Chantilly, and Clifton.

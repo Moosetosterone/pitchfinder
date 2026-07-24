@@ -1,0 +1,26 @@
+name: Loudoun Rugby Football Club
+city: Leesburg
+region: VA
+country: USA
+latitude: 39.1157
+longitude: -77.5636
+geocodingStatus: Approximate
+levels:
+- Youth
+- MiddleSchool
+- HighSchool
+- SeniorClub
+affiliations:
+- rugby-virginia
+stripe:
+- '#C8102E'
+- '#FFFFFF'
+activityStatus: Active
+lastVerified: '2026-07-24'
+sources:
+- https://rugbyva.org/clubs/
+shortName: Loudoun Rugby
+websiteUrl: https://www.loudounrugby.org/
+contactEmail: board@loudounrugby.org
+notes: Fields teams from 1st grade tag through men's rugby; member of USA Rugby and
+  Rugby Virginia.

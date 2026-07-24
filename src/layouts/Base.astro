@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; current?: string; }
+const { title, description, current = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/">Pitch<span class="post">finder</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/" aria-current={current === 'find' ? 'page' : undefined}>Find a club</a>
+          <a href="/browse/" aria-current={current === 'browse' ? 'page' : undefined}>Browse by union</a>
+          <a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>About</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>Pitchfinder — a community directory of rugby clubs. Data is verified against official sources; check with clubs directly for current details.</span>
+        <span>Spot an error? <a href="/about/#corrections">Send a correction</a>.</span>
+      </div>
+    </footer>
+  </body>
+</html>
