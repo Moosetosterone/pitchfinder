@@ -7,4 +7,9 @@ export default defineConfig({
     host: true,
     port: 5000,
   },
+  vite: {
+    server: {
+      allowedHosts: true,
+    },
+  },
 });
