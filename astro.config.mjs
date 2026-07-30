@@ -4,12 +4,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://example.com',
   server: {
-    host: true,
+    host: '0.0.0.0',
     port: 5000,
-  },
-  vite: {
-    server: {
-      allowedHosts: true,
-    },
+    allowedHosts: ['.replit.dev', '.repl.co'],
   },
 });
