@@ -1,6 +1,6 @@
 # Verification
 
-Verification is Pitchfinder's defining feature. A rugby directory dies from staleness,
+Verification is Lineout's defining feature. A rugby directory dies from staleness,
 not absence — so every published fact should be traceable to the evidence behind it, and
 that evidence should be visible. A seeker never has to trust us blindly.
 
@@ -53,7 +53,7 @@ sources:
 verification:
   status: Verified
   method: OfficialSourceReview
-  performedBy: pitchfinder-editorial   # who examined the evidence
+  performedBy: lineout-editorial   # who examined the evidence
   approvedBy: nick-moose               # who accepted it (only if a person actually did)
   verifiedAt: '2026-07-24'
   evidence: [school]                   # references sources by id, never duplicates them
@@ -74,18 +74,18 @@ A verification names its actors and keeps two acts distinct:
 Actor ids are kebab-case slugs, of two kinds:
 
 - **People** — e.g. `nick-moose`. Name a person only when that person actually did the act.
-- **Process** — e.g. `pitchfinder-editorial`, for editorial work done under Pitchfinder's
+- **Process** — e.g. `lineout-editorial`, for editorial work done under Lineout's
   process (a maintainer or assistant reviewing an official source and preparing the record).
 
 Do **not** record which AI assisted (`claude`, etc.). The published conclusion is an
-editorial decision made under Pitchfinder's process; the durable record must not depend on
+editorial decision made under Lineout's process; the durable record must not depend on
 the tool that helped prepare it. Research assistance is not authorship of the conclusion.
 
 Worked examples:
 
 - **Summit** — `method: PersonalObservation`, `performedBy: nick-moose`. Nick's own
   firsthand knowledge is both the evidence and the act; no separate approval is needed.
-- **Alexandria** — `method: OfficialSourceReview`, `performedBy: pitchfinder-editorial`,
+- **Alexandria** — `method: OfficialSourceReview`, `performedBy: lineout-editorial`,
   and *no* `approvedBy`: the editorial process reviewed the school site, but no person has
   personally accepted the record yet. `approvedBy: nick-moose` is added only when that
   happens.

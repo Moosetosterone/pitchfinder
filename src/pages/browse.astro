@@ -7,7 +7,7 @@ const roots = orgs.filter((o) => o.data.parents.length === 0);
 const childrenOf = (id: string) => orgs.filter((o) => o.data.parents.includes(id));
 const clubsOf = (id: string) => clubs.filter((c) => c.data.affiliations.includes(id));
 ---
-<Base title="Browse rugby by union — Pitchfinder" description="The structure of rugby in Virginia, top down: USA Rugby, Rugby Virginia, and every affiliated club." current="browse">
+<Base title="Browse rugby by union — Lineout" description="The structure of rugby in Virginia, top down: USA Rugby, Rugby Virginia, and every affiliated club." current="browse">
   <section class="hero wrap">
     <h1>Browse by union</h1>
     <p>Rugby's organizational structure, top down. Clubs can belong to more than one body — this view follows governance affiliations.</p>

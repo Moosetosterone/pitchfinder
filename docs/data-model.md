@@ -22,7 +22,7 @@
 | Data type | Convention | Example |
 |---|---|---|
 | Enum values | PascalCase | `activityStatus: Active`, `status: Verified`, `method: OfficialSourceReview` |
-| Entity & actor IDs | kebab-case | `rugby-virginia`, `performedBy: pitchfinder-editorial` |
+| Entity & actor IDs | kebab-case | `rugby-virginia`, `performedBy: lineout-editorial` |
 | Field names | camelCase | `listingReviewedAt`, `verifiedAt`, `performedBy` |
 | Display labels | generated human-readable text | "Official source review", "Nick Moose" |
 

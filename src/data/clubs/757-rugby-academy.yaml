@@ -23,7 +23,7 @@ sources:
 verification:
   status: Unverified
   method: DirectoryImport
-  performedBy: pitchfinder-editorial
+  performedBy: lineout-editorial
   verifiedAt: '2026-07-24'
   evidence:
   - rv

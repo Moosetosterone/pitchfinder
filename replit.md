@@ -1,6 +1,6 @@
-# Pitchfinder
+# Lineout
 
-A static directory of US rugby clubs and the unions they belong to, piloted with Rugby Virginia.
+A static directory of US rugby clubs and the unions they belong to, piloted with Rugby Virginia. (Renamed from "Pitchfinder" on 2026-08-26.)
 
 **Stack:** Astro (static site generator), YAML club data files
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Pitchfinder is a statically generated website. There is no server, no database, and
+Lineout is a statically generated website. There is no server, no database, and
 no client-side framework. The system of record is a directory of YAML files in git;
 the build compiles them into HTML pages; a static host serves them.
 

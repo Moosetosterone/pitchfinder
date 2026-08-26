@@ -1,4 +1,4 @@
-# Pitchfinder — Claude Code handoff
+# Lineout — Claude Code handoff
 
 ## What this is
 A static club directory for US rugby, piloted on Rugby Virginia (RVA). Astro 5 site,

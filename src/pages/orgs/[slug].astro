@@ -13,7 +13,7 @@ const clubs = (await getCollection('clubs'))
   .filter((c) => c.data.affiliations.includes(org.id))
   .sort((a, b) => a.data.name.localeCompare(b.data.name));
 ---
-<Base title={`${d.name} — Pitchfinder`} description={d.description ?? `${d.name} and its affiliated rugby clubs.`}>
+<Base title={`${d.name} — Lineout`} description={d.description ?? `${d.name} and its affiliated rugby clubs.`}>
   <section class="detail-hero" style="background: var(--pitch-deep); border-bottom: 6px solid var(--gold);">
     <div class="wrap">
       <h1>{d.name}</h1>

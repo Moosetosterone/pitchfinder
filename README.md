@@ -1,4 +1,4 @@
-# Pitchfinder
+# Lineout
 
 Find a rugby club near you. A static directory of US rugby clubs and the unions they
 belong to — piloted with Rugby Virginia.

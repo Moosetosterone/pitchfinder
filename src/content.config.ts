@@ -32,7 +32,7 @@ const verification = z.object({
   // performedBy = the actor who examined the evidence and reached the conclusion.
   // approvedBy = the person who accepted the record for publication — set ONLY when a
   // human personally reviewed and accepted it (distinct from who performed the review).
-  // Use a process id (e.g. pitchfinder-editorial) for editorial work, never a specific AI.
+  // Use a process id (e.g. lineout-editorial) for editorial work, never a specific AI.
   performedBy: z.string().optional(),
   approvedBy: z.string().optional(),
   verifiedAt: z.string(),

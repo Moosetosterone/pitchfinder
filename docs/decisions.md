@@ -315,7 +315,7 @@ the experience layer over both.
 **Consequences.** Preserves ADR-001's scope discipline while naming the engineering
 ambition that makes the data hard to copy (the ADR-006 moat). A litmus test for future
 features: does it serve evidence, provenance, and traceability (fits), or does it turn
-Pitchfinder into a management platform (does not) — regardless of the knowledge-base
+Lineout into a management platform (does not) — regardless of the knowledge-base
 framing.
 
 ---
@@ -336,12 +336,12 @@ helped, not on the editorial process that owns the conclusion.
   personal acceptance). Add **`method`** (how: PersonalObservation, OfficialSourceReview,
   SourceReview, DirectContact, DirectoryImport).
 - Actor ids are kebab-case slugs: a **person** (`nick-moose`) named only when they did the
-  act; a **process** identity (`pitchfinder-editorial`) for editorial work done under
-  Pitchfinder's process.
+  act; a **process** identity (`lineout-editorial`) for editorial work done under
+  Lineout's process.
 - **Never** record the assisting AI. Research help is not authorship of the conclusion.
 
 **Consequences.** Attribution matches what actually happened: Summit is
-`performedBy: nick-moose` (firsthand); Alexandria is `performedBy: pitchfinder-editorial`
+`performedBy: nick-moose` (firsthand); Alexandria is `performedBy: lineout-editorial`
 with *no* approver until a person accepts it. The record survives changes in tooling.
 Slightly more ceremony per verification — justified because provenance of the *conclusion*,
 not just the evidence, is the product's core claim.

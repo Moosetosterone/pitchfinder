@@ -18,7 +18,7 @@ const { title, description, current = '' } = Astro.props;
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="wordmark" href="/">Pitch<span class="post">finder</span></a>
+        <a class="wordmark" href="/">Line<span class="post">out</span></a>
         <nav class="site-nav" aria-label="Main">
           <a href="/" aria-current={current === 'find' ? 'page' : undefined}>Find a club</a>
           <a href="/browse/" aria-current={current === 'browse' ? 'page' : undefined}>Browse by union</a>
@@ -31,7 +31,7 @@ const { title, description, current = '' } = Astro.props;
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <span>Pitchfinder — a community directory of rugby clubs. Listings are reviewed against official sources, but not every club is independently verified — check with clubs directly for current details.</span>
+        <span>Lineout — a community directory of rugby clubs. Listings are reviewed against official sources, but not every club is independently verified — check with clubs directly for current details.</span>
         <span>Spot an error? <a href="/about/#corrections">Send a correction</a>.</span>
       </div>
     </footer>

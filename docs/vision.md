@@ -1,6 +1,6 @@
 # Vision
 
-> **Pitchfinder is a directory built on a curated, evidence-backed knowledge base of
+> **Lineout is a directory built on a curated, evidence-backed knowledge base of
 > rugby organizations.** Coverage and provenance beat features — every fact carries its
 > origin.
 
@@ -18,7 +18,7 @@ play rugby near me?** Club information lives in stale WordPress tables, unmainta
 Facebook pages, and the memories of volunteers. Directories that do exist rot within
 a year because nobody owns freshness.
 
-## What Pitchfinder is
+## What Lineout is
 
 A public, free, fast, **evidence-backed knowledge base** of rugby clubs and the bodies
 they belong to — a directory in how you find it, a knowledge base in what it records —
@@ -28,7 +28,7 @@ levels, location, website/social, one contact path) plus the thing no other rugb
 directory carries: **visible provenance** on every record — the evidence behind each
 fact, who checked it, and when.
 
-Directories answer only *where are they?* Pitchfinder is built to answer more, and
+Directories answer only *where are they?* Lineout is built to answer more, and
 increasingly does: what do they offer, **who says they're active, when that was
 checked, what evidence supports it**, and who they're affiliated with. That shift —
 from a list of clubs to a transparent, evidence-backed knowledge base — is the harder
@@ -38,7 +38,7 @@ Later, the same spine carries a tournament and festival layer (recurring events 
 their yearly editions), because events are the one category of rugby information that
 is cross-club by nature and terribly publicized today.
 
-## What Pitchfinder is not
+## What Lineout is not
 
 - Not a club-management platform. Schedules, rosters, registration, and payments
   belong to clubs and to RugbyXplorer.
